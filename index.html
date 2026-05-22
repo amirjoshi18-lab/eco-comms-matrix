@@ -3,513 +3,855 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Eco-Comms Matrix</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<title>The Eco-Comms Matrix — Research Quest</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#08090a;--bg2:#0f1214;--bg3:#161a1d;--bg4:#1c2126;
-  --coral:#ff6b47;--coral2:#e55a38;--coral-dim:#3d1f17;
-  --teal:#2dd4bf;--teal2:#0f9b8a;--teal-dim:#0d2e2a;
-  --amber:#f59e0b;--amber2:#d97706;--amber-dim:#2d1f08;
-  --purple:#a78bfa;--purple2:#7c3aed;--purple-dim:#1e1535;
-  --blue:#60a5fa;--blue-dim:#0f1e35;
-  --green:#4ade80;--green-dim:#0f2a1a;
-  --red:#f87171;--red-dim:#2a0f0f;
-  --text:#f0f4f8;--text2:#8fa3b1;--text3:#4a6070;
-  --border:#1e2a32;--border2:#2a3a46;
-  --r:10px;--r-sm:6px;--r-lg:14px;
+  --paper:#f5f0e8;--paper2:#ede8dc;--paper3:#e5dfd1;--paper4:#ddd7c8;
+  --ink:#1a1208;--ink2:#3d2f1a;--ink3:#6b5840;--ink4:#9a8870;
+  --red-ink:#8b1a1a;--blue-ink:#1a3a6b;--green-ink:#1a5c2a;--gold:#b8860b;
+  --coral:#c0392b;--teal:#1a6b5a;--purple:#4a2080;
+  --border:#c8bfa8;--border2:#b0a590;
+  --shadow:rgba(26,18,8,0.12);
+  --r:8px;--r-sm:4px;
+  --transition:.25s cubic-bezier(.4,0,.2,1);
 }
-body{font-family:'Instrument Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5}
-.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Libre Baskerville',Georgia,serif;
+  background:var(--paper2);
+  color:var(--ink);
+  min-height:100vh;
+  background-image:
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8bfa8' fill-opacity='0.15'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
 
-/* ── Layout ── */
-.shell{max-width:960px;margin:0 auto;padding:20px 16px 40px}
-.header{text-align:center;padding:28px 0 20px;border-bottom:1px solid var(--border);margin-bottom:24px}
-.game-title{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;letter-spacing:-1px;color:var(--teal)}
-.game-sub{font-size:13px;color:var(--text3);margin-top:4px;letter-spacing:2px;text-transform:uppercase}
+/* ── Paper texture overlay ── */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(180,165,140,.08) 28px);
+}
+
+/* ── Shell ── */
+.shell{max-width:980px;margin:0 auto;padding:24px 20px 60px;position:relative;z-index:1}
+
+/* ── Masthead ── */
+.masthead{
+  text-align:center;padding:32px 20px 24px;
+  border-bottom:3px double var(--border2);
+  margin-bottom:8px;
+  position:relative;
+}
+.masthead::before,.masthead::after{
+  content:'❧';font-size:24px;color:var(--gold);
+  position:absolute;top:36px;
+}
+.masthead::before{left:20px}
+.masthead::after{right:20px}
+.journal-name{
+  font-family:'Playfair Display',serif;font-size:11px;font-weight:400;
+  letter-spacing:4px;text-transform:uppercase;color:var(--ink3);margin-bottom:10px;
+}
+.game-title{
+  font-family:'Playfair Display',serif;font-size:38px;font-weight:900;
+  color:var(--ink);line-height:1.1;margin-bottom:8px;
+}
+.game-subtitle{
+  font-family:'Crimson Pro',serif;font-size:18px;font-style:italic;
+  color:var(--ink3);margin-bottom:14px;
+}
+.masthead-rule{
+  display:flex;align-items:center;gap:12px;justify-content:center;margin-top:12px;
+}
+.masthead-rule span{color:var(--gold);font-size:18px}
+.masthead-rule hr{flex:1;max-width:120px;border:none;border-top:1px solid var(--border)}
+
+/* ── Score ticker ── */
+.ticker-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 16px;background:var(--ink);color:var(--paper);
+  font-family:'IBM Plex Mono',monospace;font-size:11px;
+  margin-bottom:0;
+}
+.ticker-item{display:flex;align-items:center;gap:8px}
+.ticker-live{
+  width:8px;height:8px;border-radius:50%;background:#4ade80;
+  animation:pulse 1.5s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.score-num{font-size:14px;font-weight:500;color:#fbbf24;letter-spacing:1px}
+.timer-num{font-size:14px;font-weight:500;color:#f87171}
+.timer-num.ok{color:#4ade80}
 
 /* ── Progress ── */
-.progress{display:flex;align-items:center;gap:0;margin-bottom:28px}
-.p-step{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1}
-.p-dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--border2);background:var(--bg2);display:flex;align-items:center;justify-content:center;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;color:var(--text3);transition:all .35s;position:relative;z-index:2}
-.p-dot.active{border-color:var(--teal);background:var(--teal);color:#08090a}
-.p-dot.done{border-color:var(--teal2);background:var(--teal2);color:#fff}
-.p-name{font-size:10px;color:var(--text3);text-align:center;max-width:90px;line-height:1.3}
-.p-name.active{color:var(--teal)}
-.p-line{flex:1;height:1px;background:var(--border2);margin-bottom:16px;transition:background .4s}
-.p-line.done{background:var(--teal2)}
+.progress-section{
+  display:flex;align-items:flex-start;gap:0;
+  background:var(--paper3);border:1px solid var(--border);
+  border-top:none;padding:16px 20px;margin-bottom:24px;
+}
+.p-step{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;position:relative}
+.p-num{
+  width:36px;height:36px;border-radius:50%;
+  border:2px solid var(--border2);background:var(--paper);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:14px;font-weight:700;
+  color:var(--ink4);transition:all .4s;z-index:2;position:relative;
+}
+.p-num.active{border-color:var(--teal);background:var(--teal);color:#fff;box-shadow:0 0 0 4px rgba(26,107,90,.15)}
+.p-num.done{border-color:var(--green-ink);background:var(--green-ink);color:#fff}
+.p-label{font-family:'Crimson Pro',serif;font-size:12px;color:var(--ink3);text-align:center;font-style:italic}
+.p-label.active{color:var(--teal);font-style:normal;font-weight:600}
+.p-line{flex:1;height:2px;background:var(--border);margin:18px 0 0;transition:background .4s}
+.p-line.done{background:var(--green-ink)}
 
-/* ── Stage card ── */
-.stage-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--r-lg);padding:24px;animation:fadeUp .35s ease}
-@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.stage-eyebrow{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:2px;margin-bottom:6px;font-family:'IBM Plex Mono',monospace}
-.stage-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;margin-bottom:8px;color:var(--text)}
-.stage-desc{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:20px}
+/* ── Professor ── */
+.prof-wrap{
+  display:flex;gap:16px;align-items:flex-start;
+  background:var(--paper);border:1px solid var(--border);
+  border-left:4px solid var(--gold);border-radius:var(--r);
+  padding:16px;margin-bottom:20px;
+  box-shadow:2px 2px 8px var(--shadow);
+  animation:slideIn .4s ease;
+}
+@keyframes slideIn{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:translateX(0)}}
+.prof-avatar{
+  width:56px;height:56px;border-radius:50%;border:2px solid var(--gold);
+  background:var(--paper3);flex-shrink:0;display:flex;align-items:center;
+  justify-content:center;font-size:28px;
+}
+.prof-bubble{flex:1}
+.prof-name{font-family:'Playfair Display',serif;font-size:12px;font-weight:700;color:var(--gold);margin-bottom:4px;letter-spacing:1px;text-transform:uppercase}
+.prof-text{font-family:'Crimson Pro',serif;font-size:15px;color:var(--ink2);line-height:1.7;font-style:italic}
+.prof-text .typed-cursor{display:inline-block;width:2px;height:14px;background:var(--ink2);animation:blink .7s infinite;vertical-align:middle;margin-left:1px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ── Stage cards ── */
+.stage-card{
+  background:var(--paper);border:1px solid var(--border);
+  border-radius:var(--r);padding:28px;
+  box-shadow:3px 3px 12px var(--shadow);
+  animation:fadeUp .4s ease;position:relative;overflow:hidden;
+}
+.stage-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--gold),var(--teal),var(--purple));
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.stage-eyebrow{
+  font-family:'IBM Plex Mono',monospace;font-size:10px;
+  color:var(--ink4);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px;
+}
+.stage-title{
+  font-family:'Playfair Display',serif;font-size:24px;font-weight:700;
+  color:var(--ink);margin-bottom:10px;
+}
+.stage-desc{
+  font-family:'Crimson Pro',serif;font-size:16px;color:var(--ink3);
+  line-height:1.8;margin-bottom:24px;border-bottom:1px solid var(--border);padding-bottom:16px;
+}
 
 /* ── Variable blocks ── */
-.var-block{
-  padding:10px 14px;border-radius:var(--r-sm);font-size:13px;font-weight:500;
-  border:1.5px solid transparent;cursor:pointer;transition:all .18s;
-  user-select:none;position:relative;display:inline-block;line-height:1.4;
-}
-.var-block:active{transform:scale(.97)}
-.var-block.coral{background:var(--coral-dim);border-color:#7a3020;color:#ffb5a0}
-.var-block.coral.sel{background:#4d2518;border-color:var(--coral);color:var(--coral);box-shadow:0 0 0 3px rgba(255,107,71,.15)}
-.var-block.teal{background:var(--teal-dim);border-color:#1a4a45;color:#7ee8df}
-.var-block.teal.sel{background:#0f3530;border-color:var(--teal);color:var(--teal);box-shadow:0 0 0 3px rgba(45,212,191,.15)}
-.var-block.purple{background:var(--purple-dim);border-color:#3a2a60;color:#c4b0ff}
-.var-block.purple.sel{background:#2a1a50;border-color:var(--purple);color:var(--purple);box-shadow:0 0 0 3px rgba(167,139,250,.15)}
-.var-block.amber{background:var(--amber-dim);border-color:#4a3010;color:#fcd34d}
-.var-block.amber.sel{background:#3a2508;border-color:var(--amber);color:var(--amber);box-shadow:0 0 0 3px rgba(245,158,11,.15)}
-.var-block.blue{background:var(--blue-dim);border-color:#1a3050;color:#93c5fd}
-.var-block.blue.sel{background:#0f2540;border-color:var(--blue);color:var(--blue);box-shadow:0 0 0 3px rgba(96,165,250,.15)}
-.var-block.shake{animation:shk .4s ease}
-@keyframes shk{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
-
-/* ── Column grid ── */
 .col-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
-@media(max-width:600px){.col-grid{grid-template-columns:1fr;gap:12px}}
-.col-panel{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:14px}
-.col-label{font-size:10px;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;font-family:'IBM Plex Mono',monospace;display:flex;align-items:center;gap:6px}
-.col-label.coral{color:var(--coral)}
+@media(max-width:640px){.col-grid{grid-template-columns:1fr}}
+.col-panel{
+  background:var(--paper2);border:1px solid var(--border);border-radius:var(--r);
+  padding:14px;
+}
+.col-label{
+  font-family:'Playfair Display',serif;font-size:12px;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.col-label.coral{color:var(--red-ink)}
 .col-label.teal{color:var(--teal)}
 .col-label.purple{color:var(--purple)}
 .block-list{display:flex;flex-direction:column;gap:6px}
 
-/* ── Selected slot ── */
-.slot-row{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.var-block{
+  padding:9px 12px;border-radius:var(--r-sm);font-family:'Crimson Pro',serif;
+  font-size:14px;cursor:pointer;border:1.5px solid transparent;
+  transition:all var(--transition);line-height:1.4;position:relative;
+  background:var(--paper);border-color:var(--border);color:var(--ink2);
+}
+.var-block:hover{transform:translateX(3px);box-shadow:2px 2px 6px var(--shadow)}
+.var-block:active{transform:scale(.98)}
+.var-block.coral-sel{background:#fdf0ee;border-color:var(--red-ink);color:var(--red-ink);font-weight:600;box-shadow:inset 3px 0 0 var(--red-ink)}
+.var-block.teal-sel{background:#eef5f3;border-color:var(--teal);color:var(--teal);font-weight:600;box-shadow:inset 3px 0 0 var(--teal)}
+.var-block.purple-sel{background:#f2eef8;border-color:var(--purple);color:var(--purple);font-weight:600;box-shadow:inset 3px 0 0 var(--purple)}
+.var-block.shake{animation:shk .45s ease}
+@keyframes shk{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(4px)}}
+
+/* ── Slots ── */
+.slot-display{
+  display:grid;grid-template-columns:1fr auto 1fr auto 1fr;
+  align-items:center;gap:8px;margin-bottom:20px;
+}
+@media(max-width:600px){.slot-display{grid-template-columns:1fr;gap:6px}.slot-arrow{display:none}}
 .slot{
-  flex:1;min-width:160px;min-height:52px;border:1.5px dashed var(--border2);border-radius:var(--r);
-  display:flex;align-items:center;padding:10px 14px;font-size:13px;color:var(--text3);
-  transition:all .2s;background:var(--bg3);
+  min-height:60px;border:2px dashed var(--border2);border-radius:var(--r);
+  padding:10px 14px;display:flex;align-items:center;
+  font-family:'Crimson Pro',serif;font-size:14px;color:var(--ink4);
+  background:var(--paper2);transition:all var(--transition);
 }
-.slot.filled-coral{border:1.5px solid var(--coral);background:var(--coral-dim);color:#ffb5a0}
-.slot.filled-teal{border:1.5px solid var(--teal);background:var(--teal-dim);color:#7ee8df}
-.slot.filled-purple{border:1.5px solid var(--purple);background:var(--purple-dim);color:#c4b0ff}
-.arrow{color:var(--text3);font-size:18px;flex-shrink:0}
-.connector-tag{
-  font-size:10px;padding:3px 8px;border-radius:20px;background:var(--bg4);
-  color:var(--text3);border:1px solid var(--border2);font-family:'IBM Plex Mono',monospace;
-}
+.slot.coral-fill{border:2px solid var(--red-ink);background:#fdf0ee;color:var(--red-ink);font-weight:600}
+.slot.teal-fill{border:2px solid var(--teal);background:#eef5f3;color:var(--teal);font-weight:600}
+.slot.purple-fill{border:2px solid var(--purple);background:#f2eef8;color:var(--purple);font-weight:600}
+.slot-arrow{font-size:20px;color:var(--border2);text-align:center;flex-shrink:0}
+.slot-inner-label{font-family:'IBM Plex Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:1px;opacity:.6;display:block;margin-bottom:3px}
 
 /* ── Feedback ── */
-.feedback{border-radius:var(--r-sm);padding:12px 16px;font-size:13px;line-height:1.7;margin-bottom:16px;animation:fadeUp .3s ease}
-.feedback.error{background:var(--red-dim);border:1px solid #7f1d1d;color:#fca5a5}
-.feedback.warn{background:var(--amber-dim);border:1px solid #78350f;color:#fcd34d}
-.feedback.ok{background:var(--green-dim);border:1px solid #14532d;color:#86efac}
-.feedback.info{background:var(--blue-dim);border:1px solid #1e3a5f;color:#93c5fd}
+.feedback{
+  border-radius:var(--r);padding:14px 18px;
+  font-family:'Crimson Pro',serif;font-size:15px;line-height:1.7;
+  margin-bottom:16px;animation:fadeUp .3s ease;
+  border-left:4px solid;
+}
+.feedback.error{background:#fdf0ee;border-color:var(--red-ink);color:var(--red-ink)}
+.feedback.warn{background:#fdf8ee;border-color:var(--gold);color:#7a5a0a}
+.feedback.ok{background:#eef5f0;border-color:var(--green-ink);color:var(--green-ink)}
+.feedback.info{background:#eef0f8;border-color:var(--blue-ink);color:var(--blue-ink)}
 
 /* ── Buttons ── */
 .btn{
-  padding:11px 22px;border-radius:var(--r-sm);font-size:13px;font-weight:600;cursor:pointer;
-  transition:all .18s;border:none;font-family:'Instrument Sans',sans-serif;
+  padding:11px 24px;border-radius:var(--r-sm);font-family:'Playfair Display',serif;
+  font-size:14px;font-weight:700;cursor:pointer;transition:all var(--transition);
+  border:2px solid transparent;letter-spacing:.5px;
 }
-.btn-primary{background:var(--teal2);color:#fff}
-.btn-primary:hover{background:var(--teal)}
-.btn-primary:disabled{opacity:.4;cursor:not-allowed}
-.btn-danger{background:#7f1d1d;color:#fca5a5}
-.btn-ghost{background:transparent;color:var(--text2);border:1px solid var(--border2)}
-.btn-ghost:hover{border-color:var(--teal2);color:var(--teal)}
-.btn-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.btn-forge{
-  width:100%;padding:18px;border:none;border-radius:var(--r);cursor:pointer;
-  background:linear-gradient(135deg,var(--teal2),var(--teal));
-  color:#08090a;font-family:'Syne',monospace;font-size:18px;font-weight:800;
-  transition:all .2s;letter-spacing:1px;
+.btn-primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+.btn-primary:hover{background:var(--green-ink);border-color:var(--green-ink);transform:translateY(-1px);box-shadow:0 4px 12px rgba(26,107,90,.25)}
+.btn-primary:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-ghost{background:transparent;color:var(--ink3);border-color:var(--border2)}
+.btn-ghost:hover{border-color:var(--ink3);color:var(--ink)}
+.btn-danger{background:var(--red-ink);color:#fff;border-color:var(--red-ink)}
+.btn-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+
+/* ── Chain ── */
+.chain{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  padding:14px 16px;background:var(--paper2);border:1px solid var(--border);
+  border-radius:var(--r);margin-bottom:16px;
 }
-.btn-forge:hover{transform:translateY(-2px)}
-.btn-forge:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.chain-blk{
+  padding:7px 12px;border-radius:var(--r-sm);font-family:'Crimson Pro',serif;
+  font-size:13px;font-weight:600;
+}
+.chain-blk.coral{background:#fdf0ee;color:var(--red-ink);border:1px solid #e8b0a8}
+.chain-blk.teal{background:#eef5f3;color:var(--teal);border:1px solid #a8d8d0}
+.chain-blk.purple{background:#f2eef8;color:var(--purple);border:1px solid #c8b8e8}
+.chain-blk.blue{background:#eef0f8;color:var(--blue-ink);border:1px solid #a8b8d8}
+.chain-connector{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink4);background:var(--paper3);padding:4px 8px;border-radius:20px;border:1px solid var(--border);white-space:nowrap}
+.chain-arr{color:var(--ink4);font-size:16px}
 
-/* ── Chain display ── */
-.chain{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);margin-bottom:16px}
-.chain-block{padding:8px 12px;border-radius:var(--r-sm);font-size:12px;font-weight:500}
-.chain-block.coral{background:var(--coral-dim);color:#ffb5a0;border:1px solid #7a3020}
-.chain-block.teal{background:var(--teal-dim);color:#7ee8df;border:1px solid #1a4a45}
-.chain-block.purple{background:var(--purple-dim);color:#c4b0ff;border:1px solid #3a2a60}
-.chain-block.blue{background:var(--blue-dim);color:#93c5fd;border:1px solid #1a3050}
-.chain-arrow{color:var(--text3);font-size:14px}
-
-/* ── Method belt ── */
-.method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px}
+/* ── Method cards ── */
+.method-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
 .method-card{
-  padding:14px;border-radius:var(--r);border:1.5px solid var(--border2);background:var(--bg3);
-  cursor:pointer;transition:all .18s;
+  padding:14px;border-radius:var(--r);border:2px solid var(--border);
+  background:var(--paper);cursor:pointer;transition:all var(--transition);
+  position:relative;overflow:hidden;
 }
-.method-card:hover{border-color:#1a3050;background:var(--blue-dim)}
-.method-card.sel{border-color:var(--blue);background:var(--blue-dim)}
-.method-card.sel .method-name{color:var(--blue)}
-.method-card.wrong{border-color:#7f1d1d;background:var(--red-dim);animation:shk .4s ease}
-.method-card.wrong .method-name{color:var(--red)}
-.method-name{font-size:13px;font-weight:500;margin-bottom:4px;color:var(--text);transition:color .18s}
-.method-tag{font-size:10px;color:var(--text3);font-family:'IBM Plex Mono',monospace}
+.method-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--border);transition:background .3s}
+.method-card:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 4px 12px var(--shadow)}
+.method-card:hover::before{background:var(--teal)}
+.method-card.sel{border-color:var(--blue-ink);background:#eef0f8}
+.method-card.sel::before{background:var(--blue-ink)}
+.method-card.wrong{border-color:var(--red-ink);background:#fdf0ee;animation:shk .45s ease}
+.method-card.wrong::before{background:var(--red-ink)}
+.method-name{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.method-card.sel .method-name{color:var(--blue-ink)}
+.method-card.wrong .method-name{color:var(--red-ink)}
+.method-tag{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink4)}
 
 /* ── Constraint card ── */
-.constraint-card{background:var(--amber-dim);border:1px solid #78350f;border-radius:var(--r);padding:16px;margin-bottom:16px}
-.constraint-label{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--amber2);margin-bottom:6px;font-family:'IBM Plex Mono',monospace}
-.constraint-text{font-size:14px;color:#fcd34d;font-weight:500}
+.constraint-card{
+  background:var(--paper2);border:1px solid var(--border);border-left:4px solid var(--gold);
+  border-radius:var(--r);padding:16px;margin-bottom:20px;position:relative;
+}
+.constraint-label{font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin-bottom:6px}
+.constraint-text{font-family:'Playfair Display',serif;font-size:15px;color:var(--ink);line-height:1.5}
+.constraint-stamp{
+  position:absolute;top:12px;right:12px;font-family:'IBM Plex Mono',monospace;
+  font-size:9px;color:var(--border2);text-transform:uppercase;letter-spacing:1px;
+  border:1px solid var(--border2);padding:3px 6px;transform:rotate(2deg);
+}
 
-/* ── Proposal ── */
-.proposal-wrap{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;animation:fadeUp .4s ease}
-.proposal-header{background:var(--bg4);border-bottom:1px solid var(--border);padding:16px 20px;display:flex;align-items:center;gap:12px}
-.proposal-dots{display:flex;gap:6px}
-.proposal-dot{width:12px;height:12px;border-radius:50%}
-.proposal-body{padding:24px}
-.proposal-section{margin-bottom:20px}
-.p-section-label{font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--text3);margin-bottom:8px}
-.p-section-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--text);line-height:1.4;margin-bottom:12px}
-.p-section-text{font-size:14px;color:var(--text2);line-height:1.8}
-.p-highlight-coral{color:#ffb5a0;font-weight:600}
-.p-highlight-teal{color:#7ee8df;font-weight:600}
-.p-highlight-purple{color:#c4b0ff;font-weight:600}
-.p-highlight-blue{color:#93c5fd;font-weight:600}
-.divider{height:1px;background:var(--border);margin:20px 0}
+/* ── Journal selector ── */
+.journal-tabs{display:flex;gap:0;margin-bottom:20px;border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.j-tab{
+  flex:1;padding:10px 8px;text-align:center;cursor:pointer;
+  font-family:'Playfair Display',serif;font-size:12px;font-weight:700;
+  background:var(--paper2);color:var(--ink3);border:none;
+  border-right:1px solid var(--border);transition:all .2s;letter-spacing:.5px;
+}
+.j-tab:last-child{border-right:none}
+.j-tab:hover{background:var(--paper3);color:var(--ink)}
+.j-tab.active{background:var(--ink);color:var(--paper);cursor:default}
+.j-tab .j-badge{font-family:'IBM Plex Mono',monospace;font-size:9px;opacity:.7;display:block;margin-top:2px}
+
+/* ── APA style ── */
+.paper-apa{font-family:'Times New Roman',Times,serif;font-size:12pt;line-height:2;color:#000;background:#fff;padding:32px 40px;border-radius:0;animation:fadeUp .5s ease}
+.apa-title{font-size:12pt;font-weight:bold;text-align:center;margin-bottom:4px}
+.apa-author{text-align:center;margin-bottom:4px}
+.apa-affil{text-align:center;color:#444;margin-bottom:24px;font-size:11pt}
+.apa-abstract-head{font-weight:bold;font-size:12pt;margin-bottom:4px}
+.apa-abstract-text{text-indent:0;margin-bottom:24px}
+.apa-section{font-weight:bold;text-align:center;text-transform:uppercase;margin:20px 0 8px;letter-spacing:1px}
+.apa-body{text-indent:36px;margin-bottom:12px}
+.apa-ref{padding-left:36px;text-indent:-36px;margin-bottom:8px;font-size:11pt}
+.apa-keywords{font-size:11pt;margin-bottom:16px}
+.apa-keywords em{font-style:italic}
+
+/* ── Nature style ── */
+.paper-nature{font-family:'Arial',sans-serif;font-size:9pt;line-height:1.5;color:#000;background:#fff;padding:24px 32px;animation:fadeUp .5s ease}
+.nature-title{font-family:'Arial',sans-serif;font-size:20pt;font-weight:900;color:#000;margin-bottom:8px;line-height:1.2}
+.nature-authors{font-size:9pt;color:#666;margin-bottom:16px;border-bottom:2px solid #000;padding-bottom:8px}
+.nature-abstract{background:#f5f5f5;padding:12px;margin-bottom:16px;font-size:9pt;border-left:3px solid #c00}
+.nature-abstract-head{font-weight:bold;font-size:10pt;text-transform:uppercase;color:#c00;margin-bottom:6px;letter-spacing:1px}
+.nature-section{font-weight:bold;font-size:10pt;text-transform:uppercase;color:#c00;margin:16px 0 6px;letter-spacing:1px}
+.nature-body{font-size:9pt;margin-bottom:10px;column-count:2;column-gap:20px}
+.nature-body p{margin-bottom:8px}
+.nature-fig{background:#f0f0f0;border:1px solid #ccc;padding:10px;text-align:center;font-size:8pt;color:#666;margin:10px 0;font-style:italic}
+.nature-doi{font-size:8pt;color:#666;margin-top:16px;border-top:1px solid #ccc;padding-top:8px}
+@media(max-width:600px){.nature-body{column-count:1}}
+
+/* ── IEEE style ── */
+.paper-ieee{font-family:'Times New Roman',Times,serif;font-size:10pt;line-height:1.4;color:#000;background:#fff;padding:28px 36px;animation:fadeUp .5s ease}
+.ieee-title{font-size:24pt;font-weight:bold;text-align:center;margin-bottom:12px;line-height:1.2}
+.ieee-authors{text-align:center;font-style:italic;font-size:10pt;margin-bottom:4px;color:#444}
+.ieee-affil{text-align:center;font-size:9pt;color:#666;margin-bottom:16px}
+.ieee-abstract-wrap{border:1px solid #000;padding:10px 12px;margin-bottom:16px;font-size:9pt}
+.ieee-abstract-label{font-weight:bold;font-style:italic}
+.ieee-keywords-wrap{font-size:9pt;margin-bottom:12px}
+.ieee-keywords-label{font-weight:bold;font-style:italic}
+.ieee-section{font-size:10pt;font-weight:bold;text-transform:uppercase;margin:14px 0 6px;letter-spacing:1px}
+.ieee-body{column-count:2;column-gap:16px;font-size:9pt}
+.ieee-body p{margin-bottom:8px;text-align:justify}
+.ieee-body .ieee-section{column-span:none}
+.ieee-roman{font-style:normal;font-weight:bold}
+@media(max-width:600px){.ieee-body{column-count:1}}
+
+/* ── Paper wrap ── */
+.paper-wrap{
+  border:1px solid var(--border2);border-radius:var(--r);overflow:hidden;
+  box-shadow:4px 4px 16px var(--shadow);margin-bottom:20px;
+}
+.paper-toolbar{
+  background:var(--ink);color:var(--paper);padding:10px 16px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.paper-toolbar-dots{display:flex;gap:6px}
+.p-dot-r{width:12px;height:12px;border-radius:50%}
+.paper-filename{font-family:'IBM Plex Mono',monospace;font-size:11px;color:rgba(245,240,232,.5)}
 
 /* ── Badge ── */
-.badge-wrap{text-align:center;padding:28px;background:var(--bg3);border:1px solid var(--teal2);border-radius:var(--r-lg);margin-bottom:20px}
-.badge-icon{font-size:48px;margin-bottom:12px}
-.badge-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--teal);margin-bottom:6px}
-.badge-sub{font-size:13px;color:var(--text2);max-width:420px;margin:0 auto;line-height:1.7}
+.badge-wrap{
+  text-align:center;padding:28px;
+  background:linear-gradient(135deg,var(--paper2),var(--paper3));
+  border:2px solid var(--gold);border-radius:var(--r);
+  margin-bottom:20px;
+  box-shadow:0 0 0 4px rgba(184,134,11,.1),3px 3px 12px var(--shadow);
+}
+.badge-seal{font-size:52px;margin-bottom:8px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
+.badge-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:900;color:var(--gold);margin-bottom:6px}
+.badge-subtitle{font-family:'Crimson Pro',serif;font-size:16px;font-style:italic;color:var(--ink3)}
+.badge-score{font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:500;color:var(--teal);margin-top:10px}
 
-/* ── Failure modal ── */
-.modal-bg{position:relative;min-height:200px;background:rgba(139,0,0,.12);border:1px solid #7f1d1d;border-radius:var(--r-lg);padding:28px;text-align:center;margin-top:16px;animation:fadeUp .3s ease}
-.modal-icon{font-size:36px;margin-bottom:12px}
-.modal-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--red);margin-bottom:8px}
-.modal-text{font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:16px}
+/* ── Copy btn ── */
+.copy-btn{
+  padding:9px 18px;border:2px solid var(--teal);border-radius:var(--r-sm);
+  background:transparent;color:var(--teal);font-family:'Playfair Display',serif;
+  font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;
+}
+.copy-btn:hover{background:var(--teal);color:#fff}
 
-/* ── Misc ── */
-.attempts-row{font-size:12px;color:var(--text3);font-family:'IBM Plex Mono',monospace}
-.attempts-pip{display:inline-block;width:8px;height:8px;border-radius:50%;border:1.5px solid var(--border2);margin-right:4px;transition:all .2s}
-.attempts-pip.used{background:var(--red);border-color:var(--red)}
-.section-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:8px;font-family:'IBM Plex Mono',monospace}
-.tip{font-size:12px;color:var(--text3);font-style:italic;margin-top:8px}
-.badge-mini{display:inline-block;font-size:10px;padding:3px 8px;border-radius:20px;font-family:'IBM Plex Mono',monospace;vertical-align:middle;margin-left:6px}
-.badge-mini.ok{background:var(--green-dim);color:#86efac;border:1px solid #14532d}
-.badge-mini.err{background:var(--red-dim);color:#fca5a5;border:1px solid #7f1d1d}
-.copy-btn{padding:8px 16px;border:1px solid var(--teal2);border-radius:var(--r-sm);background:transparent;color:var(--teal);font-size:12px;cursor:pointer;transition:all .2s;font-family:'Instrument Sans',sans-serif}
-.copy-btn:hover{background:rgba(13,155,138,.1)}
+/* ── Failure ── */
+.failure-wrap{
+  background:#fdf0ee;border:2px solid var(--red-ink);border-radius:var(--r);
+  padding:28px;text-align:center;margin-top:16px;animation:fadeUp .3s ease;
+}
+.failure-icon{font-size:40px;margin-bottom:12px}
+.failure-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:var(--red-ink);margin-bottom:8px}
+.failure-text{font-family:'Crimson Pro',serif;font-size:15px;color:var(--ink2);line-height:1.7;margin-bottom:16px}
+
+/* ── Attempts ── */
+.attempts-pips{display:flex;gap:6px;align-items:center}
+.att-pip{width:10px;height:10px;border-radius:50%;border:2px solid var(--border2);transition:all .3s}
+.att-pip.used{background:var(--red-ink);border-color:var(--red-ink)}
+
+/* ── Decorative ── */
+.ornament{text-align:center;color:var(--border2);font-size:18px;letter-spacing:8px;margin:12px 0}
+.drop-cap::first-letter{
+  float:left;font-family:'Playfair Display',serif;font-size:48px;font-weight:900;
+  line-height:.8;margin-right:6px;color:var(--teal);padding-top:4px;
+}
+.highlight-coral{color:var(--red-ink);font-weight:700}
+.highlight-teal{color:var(--teal);font-weight:700}
+.highlight-purple{color:var(--purple);font-weight:700}
+.highlight-blue{color:var(--blue-ink);font-weight:700}
+
+/* ── Forge btn ── */
+.forge-btn{
+  width:100%;padding:20px;border:none;border-radius:var(--r);cursor:pointer;
+  background:linear-gradient(135deg,var(--ink) 0%,var(--ink2) 100%);
+  color:var(--paper);font-family:'Playfair Display',serif;font-size:20px;font-weight:900;
+  letter-spacing:2px;transition:all .2s;position:relative;overflow:hidden;
+}
+.forge-btn::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--teal) 0%,var(--green-ink) 100%);
+  opacity:0;transition:opacity .3s;
+}
+.forge-btn:hover::before{opacity:1}
+.forge-btn span{position:relative;z-index:1}
+.forge-btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* ── Research stage connectors ── */
+.logic-bridge{
+  display:flex;flex-direction:column;gap:0;align-items:stretch;margin-bottom:20px;
+}
+.bridge-row{display:flex;align-items:center;gap:10px}
+.bridge-node{
+  flex:1;padding:14px;border-radius:var(--r);border:2px solid var(--border);
+  background:var(--paper);font-family:'Crimson Pro',serif;font-size:15px;
+  text-align:center;transition:all .3s;
+}
+.bridge-node.active-coral{border-color:var(--red-ink);background:#fdf0ee;color:var(--red-ink)}
+.bridge-node.active-teal{border-color:var(--teal);background:#eef5f3;color:var(--teal)}
+.bridge-node.active-purple{border-color:var(--purple);background:#f2eef8;color:var(--purple)}
+.bridge-connector{
+  display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;
+  font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink4);
+}
+.bridge-line{width:2px;height:24px;background:var(--border2)}
+.bridge-pill{background:var(--paper3);border:1px solid var(--border);padding:3px 10px;border-radius:20px;white-space:nowrap}
+
+/* ── Section divider ── */
+.sec-divider{display:flex;align-items:center;gap:10px;margin:16px 0}
+.sec-divider hr{flex:1;border:none;border-top:1px solid var(--border)}
+.sec-divider span{font-family:'Playfair Display',serif;font-size:18px;color:var(--border2)}
+
+/* ── Tooltip ── */
+.tipbox{position:relative;display:inline-block}
+.tipbox .tip-content{
+  display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);
+  background:var(--ink);color:var(--paper);font-family:'Crimson Pro',serif;font-size:12px;
+  padding:8px 12px;border-radius:var(--r-sm);min-width:180px;text-align:left;
+  z-index:10;line-height:1.5;box-shadow:0 4px 12px rgba(0,0,0,.25);
+}
+.tipbox:hover .tip-content{display:block}
+
+/* Confetti */
+@keyframes fall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(105vh) rotate(720deg);opacity:0}}
 </style>
 </head>
 <body>
-<h2 class="sr-only">The Eco-Comms Matrix: A research proposal building game for sustainable development students</h2>
-<div class="shell">
 
-  <div class="header">
+<div class="shell">
+  <!-- Masthead -->
+  <div class="masthead">
+    <div class="journal-name">Journal of Sustainable Communication Studies · Interactive Edition</div>
     <div class="game-title">The Eco-Comms Matrix</div>
-    <div class="game-sub">Build bulletproof research proposals · One block at a time</div>
+    <div class="game-subtitle">A Research Proposal Construction Game for Graduate Scholars</div>
+    <div class="masthead-rule">
+      <hr><span>❧</span><hr>
+    </div>
   </div>
 
-  <div class="progress" id="progress"></div>
-  <div id="stage-container"></div>
+  <!-- Ticker -->
+  <div class="ticker-bar">
+    <div class="ticker-item"><div class="ticker-live"></div><span>LIVE SESSION</span></div>
+    <div class="ticker-item">SCORE: <span class="score-num" id="score-display">0</span></div>
+    <div class="ticker-item">TIME: <span class="timer-num ok" id="timer-display">10:00</span></div>
+    <div class="ticker-item" id="stage-ticker">STAGE 1 / 4</div>
+  </div>
 
+  <!-- Progress -->
+  <div class="progress-section" id="progress-bar"></div>
+
+  <!-- Professor -->
+  <div class="prof-wrap" id="prof-wrap">
+    <div class="prof-avatar">🎓</div>
+    <div class="prof-bubble">
+      <div class="prof-name">Prof. Ecomund Varshley · Academic Advisor</div>
+      <div class="prof-text" id="prof-text"></div>
+    </div>
+  </div>
+
+  <!-- Stage container -->
+  <div id="stage-container"></div>
 </div>
 
 <script>
+// ── DATA ──────────────────────────────────────────────────────
 const VARS = {
   issues: [
-    {id:"i1",label:"Greenwashing",tags:["corporate","deception","consumer-trust"]},
+    {id:"i1",label:"Greenwashing",tags:["corporate","deception","consumer-trust","media"]},
     {id:"i2",label:"Circular Economy",tags:["systems","corporate","design","policy"]},
-    {id:"i3",label:"Environmental Justice",tags:["equity","policy","community"]},
-    {id:"i4",label:"Life on Land (SDG 15)",tags:["biodiversity","policy","community"]},
-    {id:"i5",label:"Climate Anxiety",tags:["psychology","individual","mental-health"]},
-    {id:"i6",label:"Decoupling Growth",tags:["policy","systems","corporate"]},
-    {id:"i7",label:"Fast Fashion Waste",tags:["corporate","consumer","production"]},
+    {id:"i3",label:"Environmental Justice",tags:["equity","policy","community","activism"]},
+    {id:"i4",label:"Life on Land (SDG 15)",tags:["biodiversity","policy","community","nature"]},
+    {id:"i5",label:"Climate Anxiety",tags:["psychology","individual","mental-health","youth"]},
+    {id:"i6",label:"Decoupling Growth",tags:["policy","systems","corporate","economics"]},
+    {id:"i7",label:"Fast Fashion Waste",tags:["corporate","consumer","production","youth","media"]},
   ],
   theories: [
-    {id:"t1",label:"Agenda-Setting Theory",tags:["media","salience","public-opinion"]},
-    {id:"t2",label:"Framing Effect",tags:["media","cognition","narrative","consumer-trust"]},
-    {id:"t3",label:"Diffusion of Innovations",tags:["adoption","community","behavior"]},
-    {id:"t4",label:"New Media Ecosystems",tags:["digital","platform","youth"]},
-    {id:"t5",label:"Green Public Relations",tags:["corporate","reputation","stakeholder"]},
-    {id:"t6",label:"Sustainability Branding",tags:["corporate","consumer","marketing"]},
-    {id:"t7",label:"Risk Communication",tags:["public-opinion","behavior","psychology","policy"]},
+    {id:"t1",label:"Agenda-Setting Theory",tags:["media","salience","public-opinion","journalism"]},
+    {id:"t2",label:"Framing Effect",tags:["media","cognition","narrative","consumer-trust","persuasion"]},
+    {id:"t3",label:"Diffusion of Innovations",tags:["adoption","community","behavior","technology"]},
+    {id:"t4",label:"New Media Ecosystems",tags:["digital","platform","youth","social-media"]},
+    {id:"t5",label:"Green Public Relations",tags:["corporate","reputation","stakeholder","branding"]},
+    {id:"t6",label:"Sustainability Branding",tags:["corporate","consumer","marketing","identity"]},
+    {id:"t7",label:"Risk Communication",tags:["public-opinion","behavior","psychology","policy","crisis"]},
   ],
   effects: [
-    {id:"e1",label:"Pro-Environmental Behavior Change",tags:["behavior","individual","community"]},
-    {id:"e2",label:"Consumer Skepticism & Cynicism",tags:["consumer-trust","corporate","cognition"]},
-    {id:"e3",label:"Public Perception & Eco-Literacy",tags:["public-opinion","media","cognition"]},
-    {id:"e4",label:"Grassroots Mobilization Dynamics",tags:["community","activism","policy"]},
-    {id:"e5",label:"Corporate Accountability Tracking",tags:["corporate","policy","stakeholder"]},
-    {id:"e6",label:"Policy Advocacy Influence",tags:["policy","community","public-opinion"]},
+    {id:"e1",label:"Pro-Environmental Behavior Change",tags:["behavior","individual","community","adoption"]},
+    {id:"e2",label:"Consumer Skepticism & Cynicism",tags:["consumer-trust","corporate","cognition","attitude"]},
+    {id:"e3",label:"Public Perception & Eco-Literacy",tags:["public-opinion","media","cognition","awareness"]},
+    {id:"e4",label:"Grassroots Mobilization Dynamics",tags:["community","activism","policy","collective"]},
+    {id:"e5",label:"Corporate Accountability Tracking",tags:["corporate","policy","stakeholder","audit"]},
+    {id:"e6",label:"Policy Advocacy Influence",tags:["policy","community","public-opinion","governance"]},
   ]
 };
 
 const VALID_COMBOS = [
-  {issue:"i1",theory:"t2",effect:"e2",note:""},
-  {issue:"i1",theory:"t5",effect:"e5",note:""},
-  {issue:"i1",theory:"t2",effect:"e3",note:""},
-  {issue:"i2",theory:"t3",effect:"e1",note:""},
-  {issue:"i2",theory:"t6",effect:"e5",note:""},
-  {issue:"i2",theory:"t7",effect:"e6",note:""},
-  {issue:"i3",theory:"t7",effect:"e4",note:""},
-  {issue:"i3",theory:"t1",effect:"e6",note:""},
-  {issue:"i4",theory:"t3",effect:"e4",note:""},
-  {issue:"i4",theory:"t1",effect:"e3",note:""},
-  {issue:"i5",theory:"t7",effect:"e1",note:""},
-  {issue:"i5",theory:"t4",effect:"e3",note:""},
-  {issue:"i6",theory:"t2",effect:"e6",note:""},
-  {issue:"i6",theory:"t1",effect:"e3",note:""},
-  {issue:"i7",theory:"t2",effect:"e2",note:""},
-  {issue:"i7",theory:"t4",effect:"e1",note:""},
-  {issue:"i7",theory:"t6",effect:"e2",note:""},
+  {issue:"i1",theory:"t2",effect:"e2"},{issue:"i1",theory:"t2",effect:"e3"},
+  {issue:"i1",theory:"t5",effect:"e5"},{issue:"i1",theory:"t6",effect:"e2"},
+  {issue:"i2",theory:"t3",effect:"e1"},{issue:"i2",theory:"t6",effect:"e5"},
+  {issue:"i2",theory:"t7",effect:"e6"},{issue:"i2",theory:"t1",effect:"e3"},
+  {issue:"i3",theory:"t7",effect:"e4"},{issue:"i3",theory:"t1",effect:"e6"},
+  {issue:"i3",theory:"t2",effect:"e3"},{issue:"i4",theory:"t3",effect:"e4"},
+  {issue:"i4",theory:"t1",effect:"e3"},{issue:"i4",theory:"t7",effect:"e6"},
+  {issue:"i5",theory:"t7",effect:"e1"},{issue:"i5",theory:"t4",effect:"e3"},
+  {issue:"i5",theory:"t2",effect:"e3"},{issue:"i6",theory:"t2",effect:"e6"},
+  {issue:"i6",theory:"t1",effect:"e3"},{issue:"i6",theory:"t7",effect:"e6"},
+  {issue:"i7",theory:"t2",effect:"e2"},{issue:"i7",theory:"t4",effect:"e1"},
+  {issue:"i7",theory:"t6",effect:"e2"},{issue:"i7",theory:"t4",effect:"e3"},
 ];
 
-const FRICTION_MSGS = {
-  "t6-e4": "Branding strategies rarely align directly with radical grassroots mobilization. Consider Diffusion of Innovations or Risk Communication instead.",
-  "t5-e4": "Green PR serves corporate stakeholders, not grassroots community activation. Try a different mechanism.",
-  "t1-e2": "Agenda-setting shapes what people think about, not how they evaluate corporate credibility. Framing Effect would be stronger here.",
-  "t3-e2": "Diffusion of Innovations tracks adoption patterns, not skepticism. Framing Effect is a better lens for consumer cynicism.",
-  "t6-e6": "Sustainability Branding operates in market contexts, not policy chambers. Try Risk Communication for policy influence.",
+const FRICTION = {
+  "t6-e4":"Branding strategies rarely generate radical grassroots mobilization directly. You need an intermediary mechanism. Consider Diffusion of Innovations.",
+  "t5-e4":"Green PR is designed to manage corporate reputations, not spark bottom-up community action. Try a community-oriented theory.",
+  "t1-e2":"Agenda-setting shapes public salience of issues — it doesn't model how consumers evaluate corporate credibility. Framing Effect is far more precise here.",
+  "t3-e2":"Diffusion of Innovations tracks adoption curves — it cannot model consumer cynicism or trust erosion. Try Framing Effect.",
+  "t6-e6":"Sustainability Branding operates in market spaces, not policy chambers. Risk Communication is better equipped for policy influence dynamics.",
+  "t5-e4":"Green PR targets external stakeholder reputation — not grassroots organizing dynamics.",
 };
 
 const CONSTRAINTS = [
-  {id:"c1",text:"Your target audience is Gen Z TikTok users in urban areas.",tags:["digital","youth","platform"]},
-  {id:"c2",text:"Your study site is a remote rural community with limited internet access.",tags:["community","offline","fieldwork"]},
-  {id:"c3",text:"You must compare media coverage across 5 countries over 10 years.",tags:["media","longitudinal","comparative"]},
-  {id:"c4",text:"Your data source is publicly available corporate sustainability reports.",tags:["corporate","text","documents"]},
-  {id:"c5",text:"You need to measure real-time public sentiment shifts during a climate event.",tags:["media","sentiment","realtime"]},
+  {id:"c1",text:"Your target audience is Gen Z TikTok users in urban centres.",tags:["digital","youth","platform","social-media"]},
+  {id:"c2",text:"Your study site is a remote rural community with limited internet access and oral traditions.",tags:["community","offline","fieldwork","behavior"]},
+  {id:"c3",text:"You must compare media coverage across 5 countries over 10 years.",tags:["media","longitudinal","comparative","journalism"]},
+  {id:"c4",text:"Your data source is publicly available corporate sustainability reports (2015–2024).",tags:["corporate","text","documents","audit"]},
+  {id:"c5",text:"You need to measure real-time public sentiment shifts during a live climate summit.",tags:["media","sentiment","realtime","crisis","social-media"]},
 ];
 
 const METHODS = [
-  {id:"m1",label:"Critical Discourse Analysis",abbr:"CDA",tags:["text","documents","media","corporate"],strength:"Excellent for deconstructing power structures in text and corporate communications."},
-  {id:"m2",label:"Experimental A/B Testing",abbr:"A/B",tags:["digital","youth","cognition","platform","behavior"],strength:"Ideal for testing causal framing effects on digital platforms with controlled conditions."},
-  {id:"m3",label:"Sentiment Analysis (NLP)",abbr:"NLP",tags:["digital","sentiment","realtime","media","platform","youth"],strength:"Powerful for large-scale, real-time social media and text data analysis."},
-  {id:"m4",label:"Survey Questionnaires",abbr:"Survey",tags:["behavior","public-opinion","community","comparative","longitudinal"],strength:"Best for measuring attitudes, perceptions, and behaviors across large populations."},
-  {id:"m5",label:"Focus Groups",abbr:"Focus",tags:["community","offline","fieldwork","behavior"],strength:"Rich qualitative depth — ideal for exploring lived experience in community settings."},
+  {id:"m1",label:"Critical Discourse Analysis",abbr:"CDA",tags:["text","documents","media","corporate","journalism","audit"],strength:"Deconstructs power, ideology, and language in texts. Ideal for policy documents and corporate reports."},
+  {id:"m2",label:"Experimental A/B Framing",abbr:"A/B",tags:["digital","youth","cognition","platform","behavior","persuasion","social-media"],strength:"Tests causal framing effects on real audiences under controlled digital conditions."},
+  {id:"m3",label:"NLP Sentiment Analysis",abbr:"NLP",tags:["digital","sentiment","realtime","media","platform","youth","social-media","crisis","comparative"],strength:"Scalable real-time analysis of large social media and text corpora using computational methods."},
+  {id:"m4",label:"Survey Questionnaires",abbr:"Survey",tags:["behavior","public-opinion","community","comparative","longitudinal","awareness","attitude"],strength:"Quantifies attitudes, perceptions, and behaviors across statistically representative samples."},
+  {id:"m5",label:"Ethnographic Focus Groups",abbr:"Ethnography",tags:["community","offline","fieldwork","behavior","collective","activism"],strength:"Rich qualitative data from lived experience — ideal for community-embedded research contexts."},
 ];
 
 const METHOD_COMPAT = {
-  c1: {best:["m2","m3"],ok:["m4"],bad:{m1:"CDA is designed for text documents, not real-time platform behavior among Gen Z users. Sentiment Analysis or A/B Testing offer much stronger data.",m5:"Focus groups cannot capture the scale or velocity of TikTok media effects. Sentiment Analysis or A/B testing are far more valid here."}},
-  c2: {best:["m5"],ok:["m4"],bad:{m3:"NLP Sentiment Analysis requires internet-scale data — a rural offline community produces none.",m2:"A/B testing requires digital platform access your community doesn't have.",m1:"Discourse Analysis needs documents — field communities generate lived experience, not texts."}},
-  c3: {best:["m1","m4"],ok:["m3"],bad:{m5:"Focus groups cannot span 5 countries over a decade — logistically and analytically infeasible.",m2:"A/B testing requires controlled conditions impossible across 5 countries over 10 years."}},
-  c4: {best:["m1"],ok:["m3"],bad:{m5:"Focus groups require human participants — corporate reports are documents, not people.",m2:"A/B testing needs a live experiment, not archival document analysis.",m4:"Surveys cannot be administered to PDF documents."}},
-  c5: {best:["m3"],ok:["m2"],bad:{m1:"CDA is slow and interpretive — it cannot track real-time sentiment at scale.",m5:"Focus groups cannot capture real-time public shifts during a live crisis.",m4:"Surveys are too slow and static to measure real-time sentiment during an unfolding event."}},
+  c1:{best:["m2","m3"],ok:["m4"],bad:{m1:"CDA analyzes documents, not real-time platform behavior among Gen Z users.",m5:"Focus groups cannot capture TikTok media velocity at scale."}},
+  c2:{best:["m5"],ok:["m4"],bad:{m3:"NLP requires internet-scale data — an offline community produces none.",m2:"A/B testing needs digital access your community lacks.",m1:"Discourse analysis needs documents, not oral fieldwork contexts."}},
+  c3:{best:["m1","m3"],ok:["m4"],bad:{m5:"Ethnography cannot span 5 countries over a decade.",m2:"A/B testing requires controlled conditions impossible across 10 years and 5 nations."}},
+  c4:{best:["m1"],ok:["m3"],bad:{m5:"Focus groups cannot be administered to PDF documents.",m2:"A/B testing needs live human participants, not archival reports.",m4:"Surveys require living respondents, not corporate documents."}},
+  c5:{best:["m3"],ok:["m2"],bad:{m1:"CDA is interpretive and slow — it cannot track real-time sentiment at scale.",m5:"Focus groups are far too slow for real-time crisis measurement.",m4:"Surveys cannot capture real-time public shifts during a live event."}},
 };
 
+const JOURNAL_STYLES = ["APA","Nature","IEEE"];
+
+const PROF_LINES = {
+  welcome:"Welcome, Scholar. You stand before one of the great epistemological challenges of our time — building a research proposal that is not merely passionate, but airtight. Select your three variables carefully. Logic is our compass.",
+  good_sel:"Excellent selection. I can already see the theoretical bones of an argument taking shape. Now let us test whether these three variables can actually hold a coherent causal conversation.",
+  bad_combo:"Hmm. I've seen this before — thematic overlap masquerading as theoretical alignment. Your variables share a zip code, but they don't speak the same academic language. Try again.",
+  friction:"Interesting instinct — but structurally precarious. There's a tension between your mechanism and your expected outcome. Consider the causal chain more carefully.",
+  bridge_lock:"Magnificent! The chain holds. A symptom, a mechanism, an outcome — this is the skeleton of a publishable argument. Now let's stress-test your methodology against reality.",
+  method_ok:"Yes! That method is precisely calibrated to your constraint. You've chosen your instrument wisely. One more step: let us forge this into a formal academic document.",
+  method_bad:"Suboptimal. That method cannot produce the data your framework demands under these conditions. A carpenter doesn't use a hammer to measure — choose the right tool.",
+  forging:"Stand by, Scholar. The intellectual forge is heating. Your variables are being transmuted into academic gold...",
+  done:"Your floating idea is now a validated research foundation. This proposal has theoretical grounding, methodological rigour, and empirical direction. Take it to your advisor — with confidence.",
+  fail:"Three attempts, three dead ends. This is not failure — this is the research process itself. Even the greatest scholars iterate. Let us start again, systematically.",
+};
+
+// ── STATE ─────────────────────────────────────────────────────
 let G = {
-  stage: 1,
-  done: [],
-  sel: {issue:null, theory:null, effect:null},
-  combo: null,
-  constraint: null,
-  method: null,
-  methodWrong: null,
-  attempts: 0,
-  feedback: null,
-  forged: false,
-  copied: false,
-  failShown: false,
+  stage:1, done:[], score:0, attempts:0,
+  sel:{issue:null,theory:null,effect:null},
+  combo:null, constraint:null, method:null, methodWrong:null,
+  journal:"APA", forged:false, copied:false,
+  timerStart: Date.now(), timerPaused:false, timeElapsed:0,
+  feedback:null, profTyping:false,
 };
 
-const STAGES = [
-  {n:1,name:"Variable Selection",short:"Select"},
-  {n:2,name:"Logic Bridge",short:"Validate"},
-  {n:3,name:"Method Stress Test",short:"Method"},
-  {n:4,name:"Proposal Forge",short:"Forge"},
-];
+let timerInterval = null;
 
-function render() {
-  renderProgress();
-  const c = document.getElementById("stage-container");
-  if(G.stage===1) c.innerHTML = s1();
-  else if(G.stage===2) c.innerHTML = s2();
-  else if(G.stage===3) c.innerHTML = s3();
-  else if(G.stage===4) c.innerHTML = s4();
+// ── TIMER ─────────────────────────────────────────────────────
+function startTimer() {
+  if(timerInterval) clearInterval(timerInterval);
+  const MAX = 600; // 10 minutes
+  timerInterval = setInterval(()=>{
+    if(G.timerPaused||G.forged) return;
+    const elapsed = Math.floor((Date.now() - G.timerStart)/1000);
+    G.timeElapsed = elapsed;
+    const remaining = Math.max(0, MAX - elapsed);
+    const m = Math.floor(remaining/60).toString().padStart(2,'0');
+    const s = (remaining%60).toString().padStart(2,'0');
+    const el = document.getElementById('timer-display');
+    if(el){
+      el.textContent = `${m}:${s}`;
+      el.className = 'timer-num ' + (remaining>120?'ok':remaining>30?'':'');
+      if(remaining<=30) el.style.animation='pulse .5s infinite';
+    }
+  }, 500);
 }
 
+function calcBonus() {
+  const elapsed = G.timeElapsed;
+  if(elapsed < 120) return 500;
+  if(elapsed < 240) return 300;
+  if(elapsed < 360) return 150;
+  return 50;
+}
+
+// ── PROFESSOR TYPING ──────────────────────────────────────────
+function profSay(key, cb) {
+  const msg = PROF_LINES[key] || key;
+  const el = document.getElementById('prof-text');
+  if(!el) return;
+  el.innerHTML = '';
+  let i = 0;
+  const cursor = '<span class="typed-cursor"></span>';
+  function type() {
+    if(i <= msg.length) {
+      el.innerHTML = msg.slice(0,i) + (i<msg.length ? cursor : '');
+      i++;
+      setTimeout(type, i<20?30:18);
+    } else if(cb) cb();
+  }
+  type();
+}
+
+// ── SCORE ─────────────────────────────────────────────────────
+function addScore(n) {
+  G.score += n;
+  const el = document.getElementById('score-display');
+  if(el) {
+    el.textContent = G.score;
+    el.style.transform = 'scale(1.4)';
+    setTimeout(()=>el.style.transform='',300);
+  }
+}
+
+// ── PROGRESS BAR ──────────────────────────────────────────────
 function renderProgress() {
-  const p = document.getElementById("progress");
-  let h = "";
-  STAGES.forEach((s,i) => {
-    const isDone = G.done.includes(s.n);
-    const isActive = G.stage === s.n;
-    h += `<div class="p-step">
-      <div class="p-dot ${isActive?'active':isDone?'done':''}">${isDone?'✓':s.n}</div>
-      <div class="p-name ${isActive?'active':''}">${s.name}</div>
+  const NAMES = ["Variable Selection","Logic Bridge","Method Test","Proposal Forge"];
+  let h = '';
+  for(let i=0;i<4;i++){
+    const n=i+1, isDone=G.done.includes(n), isActive=G.stage===n;
+    h+=`<div class="p-step">
+      <div class="p-num ${isActive?'active':isDone?'done':''}">${isDone?'✓':n}</div>
+      <div class="p-label ${isActive?'active':''}">${NAMES[i]}</div>
     </div>`;
-    if(i<STAGES.length-1) h+=`<div class="p-line ${isDone?'done':''}"></div>`;
-  });
-  p.innerHTML = h;
+    if(i<3) h+=`<div class="p-line ${isDone?'done':''}"></div>`;
+  }
+  document.getElementById('progress-bar').innerHTML = h;
+  document.getElementById('stage-ticker').textContent = `STAGE ${G.stage} / 4`;
 }
 
-function blockEl(label, color, sel, onclick, extraId) {
-  const id = extraId ? `id="${extraId}"` : "";
-  return `<div ${id} class="var-block ${color} ${sel?'sel':''}" onclick="${onclick}">${label}</div>`;
+// ── FEEDBACK ──────────────────────────────────────────────────
+function fbEl(fb) {
+  if(!fb) return '';
+  const icons={error:'✗',warn:'⚠',ok:'✓',info:'ℹ'};
+  return `<div class="feedback ${fb.type}"><strong>${icons[fb.type]||''}</strong> ${fb.msg}</div>`;
 }
 
-function s1() {
-  const {issue,theory,effect} = G.sel;
-  const allSel = issue && theory && effect;
+// ── ATTEMPTS PIPS ─────────────────────────────────────────────
+function attPips() {
+  return `<div style="display:flex;align-items:center;gap:8px;margin-top:12px">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink4)">ATTEMPTS:</span>
+    <div class="attempts-pips">
+      ${[0,1,2].map(i=>`<div class="att-pip ${i<G.attempts?'used':''}"></div>`).join('')}
+    </div>
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink4)">${3-G.attempts} remaining</span>
+  </div>`;
+}
 
-  let issueBlocks = VARS.issues.map(v =>
-    blockEl(v.label,'coral',issue?.id===v.id,`sel('issue','${v.id}')`,`blk-${v.id}`)
-  ).join('');
-  let theoryBlocks = VARS.theories.map(v =>
-    blockEl(v.label,'teal',theory?.id===v.id,`sel('theory','${v.id}')`,`blk-${v.id}`)
-  ).join('');
-  let effectBlocks = VARS.effects.map(v =>
-    blockEl(v.label,'purple',effect?.id===v.id,`sel('effect','${v.id}')`,`blk-${v.id}`)
-  ).join('');
-
-  const attPips = [0,1,2].map(i=>`<span class="attempts-pip ${i<G.attempts?'used':''}"></span>`).join('');
+// ── STAGE 1 ───────────────────────────────────────────────────
+function renderS1() {
+  const {issue,theory,effect}=G.sel;
+  const allSel = issue&&theory&&effect;
+  const iB = VARS.issues.map(v=>`<div class="var-block ${issue?.id===v.id?'coral-sel':''}" onclick="sel('issue','${v.id}')">${v.label}</div>`).join('');
+  const tB = VARS.theories.map(v=>`<div class="var-block ${theory?.id===v.id?'teal-sel':''}" onclick="sel('theory','${v.id}')">${v.label}</div>`).join('');
+  const eB = VARS.effects.map(v=>`<div class="var-block ${effect?.id===v.id?'purple-sel':''}" onclick="sel('effect','${v.id}')">${v.label}</div>`).join('');
 
   return `<div class="stage-card">
-    <div class="stage-eyebrow">Stage 1 of 4 — Desk Research</div>
+    <div class="stage-eyebrow">Stage I — Desk Research</div>
     <div class="stage-title">Variable Isolation & Selection</div>
-    <div class="stage-desc">Select one block from each column to define your research curiosity pool. The game validates whether your combination is academically coherent.</div>
+    <div class="stage-desc">Select one block from each column. Your three variables must form a coherent causal chain — not merely share a thematic neighbourhood. The game will validate your logic.</div>
 
     <div class="col-grid">
       <div class="col-panel">
         <div class="col-label coral">📦 Sustainability Issue</div>
-        <div class="block-list">${issueBlocks}</div>
+        <div class="block-list">${iB}</div>
       </div>
       <div class="col-panel">
-        <div class="col-label teal">📢 Comms Mechanism</div>
-        <div class="block-list">${theoryBlocks}</div>
+        <div class="col-label teal">📢 Communication Theory</div>
+        <div class="block-list">${tB}</div>
       </div>
       <div class="col-panel">
-        <div class="col-label" style="color:var(--purple)">👥 Media / Audience Effect</div>
-        <div class="block-list">${effectBlocks}</div>
+        <div class="col-label purple">👥 Media / Audience Effect</div>
+        <div class="block-list">${eB}</div>
       </div>
     </div>
 
-    <div class="slot-row">
-      <div class="slot ${issue?'filled-coral':''}">
-        ${issue?`<span style="font-size:12px">📦 ${issue.label}</span>`:`<span>Select an issue...</span>`}
+    <div class="ornament">· · ·</div>
+
+    <div class="slot-display">
+      <div class="slot ${issue?'coral-fill':''}">
+        <div><span class="slot-inner-label">Issue</span>${issue?issue.label:'Select an issue...'}</div>
       </div>
-      <div class="arrow">→</div>
-      <div class="slot ${theory?'filled-teal':''}">
-        ${theory?`<span style="font-size:12px">📢 ${theory.label}</span>`:`<span>Select a theory...</span>`}
+      <div class="slot-arrow">→</div>
+      <div class="slot ${theory?'teal-fill':''}">
+        <div><span class="slot-inner-label">Mechanism</span>${theory?theory.label:'Select a theory...'}</div>
       </div>
-      <div class="arrow">→</div>
-      <div class="slot ${effect?'filled-purple':''}">
-        ${effect?`<span style="font-size:12px">👥 ${effect.label}</span>`:`<span>Select an effect...</span>`}
+      <div class="slot-arrow">→</div>
+      <div class="slot ${effect?'purple-fill':''}">
+        <div><span class="slot-inner-label">Effect</span>${effect?effect.label:'Select an effect...'}</div>
       </div>
     </div>
 
-    ${G.feedback ? feedbackEl(G.feedback) : ''}
+    ${G.feedback ? fbEl(G.feedback) : ''}
+    ${G.attempts>0 ? attPips() : ''}
 
     <div class="btn-row">
       <button class="btn btn-primary" ${allSel?'':'disabled'} onclick="validateCombo()">Validate Combination →</button>
-      ${G.attempts>0?`<div class="attempts-row">Attempts: ${attPips} (${3-G.attempts} remaining)</div>`:''}
+      ${!allSel?`<span style="font-family:'Crimson Pro',serif;font-size:13px;color:var(--ink4);font-style:italic">${[!issue,!theory,!effect].filter(Boolean).length} variable(s) unselected</span>`:''}
     </div>
-    <div class="tip">Tip: Think about whether your theory actually explains how your issue affects your audience — not just thematically, but mechanistically.</div>
   </div>`;
 }
 
 function sel(cat, id) {
-  if(cat==='issue') G.sel.issue = VARS.issues.find(v=>v.id===id);
-  else if(cat==='theory') G.sel.theory = VARS.theories.find(v=>v.id===id);
-  else if(cat==='effect') G.sel.effect = VARS.effects.find(v=>v.id===id);
-  G.feedback = null;
-  render();
+  if(cat==='issue') G.sel.issue=VARS.issues.find(v=>v.id===id);
+  else if(cat==='theory') G.sel.theory=VARS.theories.find(v=>v.id===id);
+  else if(cat==='effect') G.sel.effect=VARS.effects.find(v=>v.id===id);
+  G.feedback=null;
+  renderStage();
 }
 
 function validateCombo() {
-  const {issue,theory,effect} = G.sel;
+  const {issue,theory,effect}=G.sel;
   if(!issue||!theory||!effect) return;
-
-  const frictionKey = `${theory.id}-${effect.id}`;
-  if(FRICTION_MSGS[frictionKey]) {
+  const fk=`${theory.id}-${effect.id}`;
+  if(FRICTION[fk]){
     G.attempts++;
-    G.feedback = {type:'warn', msg:`⚡ Friction detected: ${FRICTION_MSGS[frictionKey]}`};
-    if(G.attempts>=3) triggerFailure();
-    else render();
-    return;
+    G.feedback={type:'warn',msg:`⚠ Friction Detected — ${FRICTION[fk]}`};
+    profSay('friction');
+    if(G.attempts>=3){triggerFail();return;}
+    renderStage();return;
   }
-
-  const match = VALID_COMBOS.find(c=>c.issue===issue.id&&c.theory===theory.id&&c.effect===effect.id);
-  if(!match) {
+  const match=VALID_COMBOS.find(c=>c.issue===issue.id&&c.theory===theory.id&&c.effect===effect.id);
+  if(!match){
     G.attempts++;
-    G.feedback = {type:'error', msg:`❌ Incompatible combination. "${theory.label}" does not directly explain how "${issue.label}" produces "${effect.label}". Consider the mechanistic link — not just the topic overlap.`};
-    if(G.attempts>=3) triggerFailure();
-    else render();
-    return;
+    G.feedback={type:'error',msg:`"${theory.label}" does not mechanistically explain how "${issue.label}" produces "${effect.label}". They may be thematically adjacent — but academically, the causal chain is broken. Rethink the mechanism.`};
+    profSay('bad_combo');
+    if(G.attempts>=3){triggerFail();return;}
+    renderStage();return;
   }
-
-  G.combo = match;
-  G.feedback = {type:'ok', msg:`✅ Valid combination locked! Your variables form a coherent causal chain.`};
-  G.done.push(1);
-  G.stage = 2;
-  setTimeout(render, 600);
+  G.combo=match;
+  addScore(200 - G.attempts*30);
+  profSay('good_sel',()=>{
+    G.done.push(1);G.stage=2;
+    renderProgress();renderStage();
+  });
+  G.feedback={type:'ok',msg:'Valid combination confirmed. Your variables form a coherent causal chain.'};
+  renderStage();
 }
 
-function triggerFailure() {
-  G.failShown = true;
-  render();
-}
-
-function feedbackEl(fb) {
-  if(!fb) return '';
-  return `<div class="feedback ${fb.type}">${fb.msg}</div>`;
-}
-
-function hardReset() {
-  G = {stage:1,done:[],sel:{issue:null,theory:null,effect:null},combo:null,constraint:null,method:null,methodWrong:null,attempts:0,feedback:null,forged:false,copied:false,failShown:false};
-  render();
-}
-
-function s2() {
-  const {issue,theory,effect} = G.sel;
-  const done = G.done.includes(2);
-
+// ── STAGE 2 ───────────────────────────────────────────────────
+function renderS2() {
+  const {issue,theory,effect}=G.sel;
+  const done=G.done.includes(2);
   return `<div class="stage-card">
-    <div class="stage-eyebrow">Stage 2 of 4 — Literature Review Puzzle</div>
+    <div class="stage-eyebrow">Stage II — Literature Review</div>
     <div class="stage-title">Building the Logic Bridge</div>
-    <div class="stage-desc">Your three variables are on the test bench. Confirm the causal chain: <em>how</em> does your issue, communicated via your theory, produce your measured effect?</div>
+    <div class="stage-desc">Your three variables are on the test bench. Confirm you understand the causal architecture before locking it in. A valid chain has direction, mechanism, and measurable outcome.</div>
 
-    <div class="chain">
-      <div class="chain-block coral">${issue.label}</div>
-      <div class="chain-arrow">—</div>
-      <span class="connector-tag">communicated via</span>
-      <div class="chain-arrow">—</div>
-      <div class="chain-block teal">${theory.label}</div>
-      <div class="chain-arrow">—</div>
-      <span class="connector-tag">resulting in</span>
-      <div class="chain-arrow">—</div>
-      <div class="chain-block purple">${effect.label}</div>
-    </div>
-
-    <div class="feedback info" style="margin-bottom:16px">
-      📚 <strong>Logic check:</strong> <em>${issue.label}</em> is a real-world phenomenon. <em>${theory.label}</em> explains <em>how</em> information about it is structured and received. Together they produce an empirically measurable change in <em>${effect.label}</em>. This chain is academically sound.
-    </div>
-
-    <div style="margin-bottom:20px">
-      <div class="section-label">Research question preview</div>
-      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--r);padding:16px;font-size:14px;color:var(--text2);line-height:1.8;font-style:italic">
-        "How does the <span style="color:#ffb5a0;font-weight:500">${issue.label}</span> discourse, as mediated through <span style="color:#7ee8df;font-weight:500">${theory.label}</span>, influence <span style="color:#c4b0ff;font-weight:500">${effect.label}</span> among [target population]?"
+    <div class="logic-bridge">
+      <div class="bridge-row">
+        <div class="bridge-node active-coral">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--ink4);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px">📦 Sustainability Issue</div>
+          <strong>${issue.label}</strong>
+        </div>
+      </div>
+      <div class="bridge-connector">
+        <div class="bridge-line"></div>
+        <div class="bridge-pill">communicated via</div>
+        <div class="bridge-line"></div>
+      </div>
+      <div class="bridge-row">
+        <div class="bridge-node active-teal">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--ink4);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px">📢 Communication Theory</div>
+          <strong>${theory.label}</strong>
+        </div>
+      </div>
+      <div class="bridge-connector">
+        <div class="bridge-line"></div>
+        <div class="bridge-pill">resulting in</div>
+        <div class="bridge-line"></div>
+      </div>
+      <div class="bridge-row">
+        <div class="bridge-node active-purple">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--ink4);margin-bottom:4px;text-transform:uppercase;letter-spacing:1px">👥 Audience / Media Effect</div>
+          <strong>${effect.label}</strong>
+        </div>
       </div>
     </div>
 
-    ${done?`<div class="feedback ok">✅ Chain locked and validated. Moving to methodology...</div>`:`
+    <div class="sec-divider"><hr><span>✦</span><hr></div>
+
+    <div style="background:var(--paper2);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-bottom:16px">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--ink4);margin-bottom:8px">Research Question Preview</div>
+      <div style="font-family:'Playfair Display',serif;font-size:15px;font-style:italic;color:var(--ink);line-height:1.7">
+        "How does the <span class="highlight-coral">${issue.label}</span> discourse, as mediated through <span class="highlight-teal">${theory.label}</span>, influence <span class="highlight-purple">${effect.label}</span> among [target population]?"
+      </div>
+    </div>
+
+    ${done?`<div class="feedback ok">Chain locked. Methodology stress test incoming.</div>`:`
       <div class="btn-row">
         <button class="btn btn-primary" onclick="lockChain()">Lock This Chain →</button>
-        <button class="btn btn-ghost" onclick="G.stage=1;G.sel={issue:null,theory:null,effect:null};G.combo=null;G.done=G.done.filter(d=>d!==1);G.feedback=null;render()">← Revise Variables</button>
+        <button class="btn btn-ghost" onclick="backTo1()">← Revise Variables</button>
       </div>
     `}
   </div>`;
 }
 
-function lockChain() {
-  const constraints = CONSTRAINTS.filter(c => {
-    const issT = G.sel.issue.tags;
-    const thT = G.sel.theory.tags;
-    return c.tags.some(t=>issT.includes(t)||thT.includes(t));
-  });
-  G.constraint = constraints.length ? constraints[Math.floor(Math.random()*constraints.length)] : CONSTRAINTS[Math.floor(Math.random()*CONSTRAINTS.length)];
-  G.done.push(2);
-  G.stage = 3;
-  render();
+function backTo1() {
+  G.stage=1;G.sel={issue:null,theory:null,effect:null};G.combo=null;
+  G.done=G.done.filter(d=>d!==1);G.feedback=null;
+  renderProgress();renderStage();
 }
 
-function s3() {
-  const {issue,theory,effect} = G.sel;
-  const compat = METHOD_COMPAT[G.constraint.id];
-  const done = G.done.includes(3);
+function lockChain() {
+  const relTags=[...G.sel.issue.tags,...G.sel.theory.tags];
+  const possible=CONSTRAINTS.filter(c=>c.tags.some(t=>relTags.includes(t)));
+  G.constraint=possible.length?possible[Math.floor(Math.random()*possible.length)]:CONSTRAINTS[Math.floor(Math.random()*CONSTRAINTS.length)];
+  addScore(150);
+  G.done.push(2);G.stage=3;
+  profSay('bridge_lock');
+  renderProgress();renderStage();
+}
 
-  const methodCards = METHODS.map(m => {
-    const isSel = G.method?.id===m.id;
-    const isWrong = G.methodWrong===m.id;
+// ── STAGE 3 ───────────────────────────────────────────────────
+function renderS3() {
+  const {issue,theory,effect}=G.sel;
+  const compat=METHOD_COMPAT[G.constraint.id];
+  const done=G.done.includes(3);
+  const mCards=METHODS.map(m=>{
+    const isSel=G.method?.id===m.id;
+    const isWrong=G.methodWrong===m.id;
     return `<div class="method-card ${isSel?'sel':''} ${isWrong?'wrong':''}" id="mc-${m.id}" onclick="${done?'':(`pickMethod('${m.id}')`)}" style="${done?'cursor:default':''}">
       <div class="method-name">${m.label}</div>
       <div class="method-tag">${m.abbr}</div>
@@ -517,217 +859,307 @@ function s3() {
   }).join('');
 
   return `<div class="stage-card">
-    <div class="stage-eyebrow">Stage 3 of 4 — Reality Check</div>
-    <div class="stage-title">Method & Constraint Stress Test</div>
-    <div class="stage-desc">Your research chain is locked. Now match it to the right methodology given a real-world constraint.</div>
+    <div class="stage-eyebrow">Stage III — Reality Check</div>
+    <div class="stage-title">Methodology Stress Test</div>
+    <div class="stage-desc">Your research chain is locked. Now you face the real world. Match your methodology to the constraint below — not all methods survive contact with reality.</div>
 
     <div class="chain" style="margin-bottom:16px">
-      <div class="chain-block coral" style="font-size:11px">${issue.label}</div>
-      <div class="chain-arrow">→</div>
-      <div class="chain-block teal" style="font-size:11px">${theory.label}</div>
-      <div class="chain-arrow">→</div>
-      <div class="chain-block purple" style="font-size:11px">${effect.label}</div>
+      <div class="chain-blk coral" style="font-size:12px">${issue.label}</div>
+      <div class="chain-connector">via</div>
+      <div class="chain-blk teal" style="font-size:12px">${theory.label}</div>
+      <div class="chain-connector">→</div>
+      <div class="chain-blk purple" style="font-size:12px">${effect.label}</div>
     </div>
 
     <div class="constraint-card">
-      <div class="constraint-label">⚠ Research Constraint</div>
+      <div class="constraint-label">⚠ Research Constraint Card</div>
       <div class="constraint-text">${G.constraint.text}</div>
+      <div class="constraint-stamp">FIELD CONDITION</div>
     </div>
 
-    <div class="section-label">🧰 Methodology Deck — choose your method</div>
-    <div class="method-grid">${methodCards}</div>
+    <div style="font-family:'Playfair Display',serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--ink3);margin-bottom:10px">🧰 Methodology Deck</div>
+    <div class="method-grid">${mCards}</div>
 
-    ${G.feedback ? feedbackEl(G.feedback) : ''}
+    ${G.feedback?fbEl(G.feedback):''}
 
-    ${G.method && !done ? `
-      <div class="feedback info">
-        <strong>${G.method.label}:</strong> ${G.method.strength}
-      </div>
-      <div class="btn-row" style="margin-top:12px">
-        <button class="btn btn-primary" onclick="confirmMethod()">Confirm Method →</button>
-        <button class="btn btn-ghost" onclick="G.method=null;G.methodWrong=null;G.feedback=null;render()">Clear</button>
-      </div>
-    ` : ''}
-    ${done?`<div class="feedback ok">✅ Method validated. Ready to forge your proposal.</div>`:''}
+    ${G.method&&!done?`
+      <div class="feedback info"><strong>${G.method.label}:</strong> ${G.method.strength}</div>
+      <div class="btn-row"><button class="btn btn-primary" onclick="confirmMethod()">Confirm This Method →</button><button class="btn btn-ghost" onclick="G.method=null;G.methodWrong=null;G.feedback=null;renderStage()">Clear</button></div>
+    `:''}
+    ${done?`<div class="feedback ok">Method validated. Proceed to the Proposal Forge.</div>`:''}
   </div>`;
 }
 
 function pickMethod(id) {
-  G.method = METHODS.find(m=>m.id===id);
-  G.methodWrong = null;
-  G.feedback = null;
-  render();
+  G.method=METHODS.find(m=>m.id===id);
+  G.methodWrong=null;G.feedback=null;
+  renderStage();
 }
 
 function confirmMethod() {
   if(!G.method) return;
-  const compat = METHOD_COMPAT[G.constraint.id];
-  const id = G.method.id;
-  if(compat.best.includes(id)||compat.ok.includes(id)) {
-    G.done.push(3);
-    G.stage = 4;
-    render();
+  const compat=METHOD_COMPAT[G.constraint.id];
+  const id=G.method.id;
+  if(compat.best.includes(id)||compat.ok.includes(id)){
+    addScore(compat.best.includes(id)?200:100);
+    G.done.push(3);G.stage=4;
+    profSay('method_ok');
+    renderProgress();renderStage();
   } else {
-    const errMsg = compat.bad[id] || "This method doesn't fit the constraint well. Consider the data type and access your constraint implies.";
-    G.methodWrong = id;
-    G.feedback = {type:'error', msg:`❌ Sub-optimal choice: ${errMsg}`};
-    render();
-    setTimeout(()=>{
-      const el = document.getElementById(`mc-${id}`);
-      if(el){el.classList.add('wrong');setTimeout(()=>el.classList.remove('wrong'),500);}
-    },50);
+    const msg=compat.bad[id]||"This method doesn't fit the constraint. Reconsider your data-collection instrument.";
+    G.methodWrong=id;
+    G.feedback={type:'error',msg};
+    profSay('method_bad');
+    renderStage();
+    setTimeout(()=>{document.getElementById(`mc-${id}`)?.classList.add('wrong');},50);
   }
 }
 
-function s4() {
-  const {issue,theory,effect} = G.sel;
-  const m = G.method;
+// ── STAGE 4 ───────────────────────────────────────────────────
+function renderS4() {
+  const {issue,theory,effect}=G.sel;
+  const m=G.method;
+  if(!G.forged){
+    return `<div class="stage-card">
+      <div class="stage-eyebrow">Stage IV — Academic Output</div>
+      <div class="stage-title">The Proposal Matrix Forge</div>
+      <div class="stage-desc">Your validated chain is ready. Choose your target journal style and forge it into a formal academic proposal. Each style has different conventions — pick the one that matches your programme.</div>
 
-  const title = `Framing Sustainability: A Critical Analysis of ${issue.label} through ${theory.label} and its Impact on ${effect.label}`;
-  const ps = `Current floating arguments fail to reconcile how ${issue.label} is communicated in contemporary media spaces. This research addresses this critical gap by deploying ${theory.label} as a theoretical framework to empirically measure its structural effect on ${effect.label}.`;
-  const meth = `Utilizing ${m.label} (${m.abbr}), this study provides a concrete, data-driven analysis to advance the field of Communication for Sustainable Development. ${m.strength}`;
-  const conc = `This research positions itself within a growing body of literature that demands rigorous empirical grounding for sustainability communication scholarship. The findings are expected to contribute actionable insights for practitioners, policymakers, and researchers working at the intersection of media, environment, and behavior.`;
+      <div class="chain" style="margin-bottom:20px">
+        <div class="chain-blk coral">${issue.label}</div><div class="chain-arr">→</div>
+        <div class="chain-blk teal">${theory.label}</div><div class="chain-arr">→</div>
+        <div class="chain-blk purple">${effect.label}</div><div class="chain-arr">+</div>
+        <div class="chain-blk blue">${m.label}</div>
+      </div>
 
-  const plainText = `MASTER'S RESEARCH PROPOSAL\nGenerated by The Eco-Comms Matrix\n${'─'.repeat(60)}\n\nTITLE:\n${title}\n\nPROBLEM STATEMENT:\n${ps}\n\nMETHODOLOGY:\n${meth}\n\nEXPECTED CONTRIBUTION:\n${conc}\n\nVariables:\n• Issue: ${issue.label}\n• Mechanism: ${theory.label}\n• Effect: ${effect.label}\n• Method: ${m.label}\n• Constraint Context: ${G.constraint.text}\n\n"Your floating idea is now a validated research foundation.\nTake this template straight to your advisor."\n`;
+      <div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--ink3);margin-bottom:10px">Select Output Format</div>
+      <div class="journal-tabs">
+        <div class="j-tab ${G.journal==='APA'?'active':''}" onclick="G.journal='APA';renderStage()">APA 7th<span class="j-badge">Psychology / Social Science</span></div>
+        <div class="j-tab ${G.journal==='Nature'?'active':''}" onclick="G.journal='Nature';renderStage()">Nature Style<span class="j-badge">Environmental Science</span></div>
+        <div class="j-tab ${G.journal==='IEEE'?'active':''}" onclick="G.journal='IEEE';renderStage()">IEEE Format<span class="j-badge">Technology / Systems</span></div>
+      </div>
 
-  if(!G.forged) return `<div class="stage-card">
-    <div class="stage-eyebrow">Stage 4 of 4 — Academic Output</div>
-    <div class="stage-title">The Proposal Matrix Forge</div>
-    <div class="stage-desc">Your validated 3-variable chain is ready to compile into a formal academic research proposal. Hit the forge button.</div>
+      <button class="forge-btn" onclick="forgeProposal()"><span>⚡ FORGE THE PROPOSAL</span></button>
+    </div>`;
+  }
 
-    <div class="chain">
-      <div class="chain-block coral">${issue.label}</div>
-      <div class="chain-arrow">→</div>
-      <div class="chain-block teal">${theory.label}</div>
-      <div class="chain-arrow">→</div>
-      <div class="chain-block purple">${effect.label}</div>
-      <div class="chain-arrow">+</div>
-      <div class="chain-block blue">${m.label}</div>
-    </div>
-
-    <button class="btn-forge" onclick="forgeProposal()">⚡ FORGE PROPOSAL</button>
-  </div>`;
+  // Forged — show journal paper
+  const timeBonus=calcBonus();
+  addScore(timeBonus + 300); // one-time
 
   return `<div class="stage-card">
-    <div class="stage-eyebrow">Stage 4 of 4 — Academic Output</div>
+    <div class="stage-eyebrow">Stage IV — Academic Output Complete</div>
     <div class="stage-title">Proposal Generated</div>
 
     <div class="badge-wrap">
-      <div class="badge-icon">🎓</div>
+      <div class="badge-seal">🏛️</div>
       <div class="badge-title">Validated Research Foundation</div>
-      <div class="badge-sub">Your floating idea is now a structured, theoretically-grounded research proposal. Take this template straight to your advisor.</div>
+      <div class="badge-subtitle">"Your floating idea is now a publishable thesis direction."</div>
+      <div class="badge-score">SCORE: ${G.score} pts</div>
     </div>
 
-    <div class="proposal-wrap">
-      <div class="proposal-header">
-        <div class="proposal-dots">
-          <div class="proposal-dot" style="background:#ff5f57"></div>
-          <div class="proposal-dot" style="background:#febc2e"></div>
-          <div class="proposal-dot" style="background:#28c840"></div>
+    <div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--ink3);margin-bottom:12px">Your Proposal — ${G.journal} Format</div>
+
+    <div class="paper-wrap">
+      <div class="paper-toolbar">
+        <div class="paper-toolbar-dots">
+          <div class="p-dot-r" style="background:#ff5f57"></div>
+          <div class="p-dot-r" style="background:#febc2e"></div>
+          <div class="p-dot-r" style="background:#28c840"></div>
         </div>
-        <span style="font-size:12px;color:var(--text3);font-family:'IBM Plex Mono',monospace">master_proposal_draft.md</span>
+        <div class="paper-filename">proposal_${G.journal.toLowerCase()}_draft.${G.journal==='IEEE'?'tex':'md'}</div>
       </div>
-      <div class="proposal-body">
-        <div class="proposal-section">
-          <div class="p-section-label">Title</div>
-          <div class="p-section-title">Framing Sustainability: A Critical Analysis of <span class="p-highlight-coral">${issue.label}</span> through <span class="p-highlight-teal">${theory.label}</span> and its Impact on <span class="p-highlight-purple">${effect.label}</span></div>
-        </div>
-        <div class="divider"></div>
-        <div class="proposal-section">
-          <div class="p-section-label">Problem Statement</div>
-          <div class="p-section-text">${ps}</div>
-        </div>
-        <div class="divider"></div>
-        <div class="proposal-section">
-          <div class="p-section-label">Methodology</div>
-          <div class="p-section-text">Utilizing <span class="p-highlight-blue">${m.label}</span>, this study provides a concrete, data-driven analysis to advance the field of Communication for Sustainable Development. ${m.strength}</div>
-        </div>
-        <div class="divider"></div>
-        <div class="proposal-section">
-          <div class="p-section-label">Expected Contribution</div>
-          <div class="p-section-text">${conc}</div>
-        </div>
-        <div class="divider"></div>
-        <div class="proposal-section" style="margin-bottom:0">
-          <div class="p-section-label">Research Variables</div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
-            <div class="chain-block coral" style="font-size:11px">Issue: ${issue.label}</div>
-            <div class="chain-block teal" style="font-size:11px">Mechanism: ${theory.label}</div>
-            <div class="chain-block purple" style="font-size:11px">Effect: ${effect.label}</div>
-            <div class="chain-block blue" style="font-size:11px">Method: ${m.label}</div>
-          </div>
-        </div>
+      <div id="paper-body">${buildPaper(issue,theory,effect,m,G.journal)}</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="copy-btn" onclick="copyProposal()">📋 ${G.copied?'Copied!':'Copy Proposal Text'}</button>
+      <button class="btn btn-ghost" onclick="switchJournal()" style="font-size:12px">↔ Switch Format</button>
+      <button class="btn btn-ghost" onclick="hardReset()" style="font-size:12px">🔄 New Research Question</button>
+    </div>
+
+    <div style="margin-top:20px;padding:16px;background:var(--paper2);border:1px solid var(--border);border-radius:var(--r)">
+      <div style="font-family:'Playfair Display',serif;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:8px">Skills Demonstrated in This Session</div>
+      <div style="font-family:'Crimson Pro',serif;font-size:14px;color:var(--ink3);line-height:2">
+        ✅ Separated empirical mechanisms from thematic overlap<br>
+        ✅ Built a coherent causal chain with theoretical grounding<br>
+        ✅ Matched research methodology to real-world field constraints<br>
+        ✅ Generated a structured proposal in a peer-reviewed journal format
       </div>
-    </div>
-
-    <div class="btn-row" style="margin-top:16px">
-      <button class="copy-btn" id="copybtn" onclick="copyProposal(\`${plainText.replace(/`/g,'\\`')}\`)">
-        ${G.copied?'✓ Copied!':'📋 Copy Proposal'}
-      </button>
-      <button class="btn btn-ghost" onclick="hardReset()">🔄 New Research Question</button>
-    </div>
-
-    <div style="margin-top:16px;padding:14px;background:var(--bg3);border-radius:var(--r);font-size:12px;color:var(--text3);line-height:1.8">
-      <strong style="color:var(--text2)">Skills demonstrated:</strong><br>
-      ✅ Separated empirical mechanisms from thematic overlap<br>
-      ✅ Built a coherent causal chain with theoretical grounding<br>
-      ✅ Matched research method to real-world fieldwork constraints<br>
-      ✅ Generated a structured, advisable research proposal
     </div>
   </div>`;
 }
 
-function forgeProposal() {
-  G.forged = true;
-  G.done.push(4);
-  confetti();
-  render();
+function switchJournal() {
+  const idx=JOURNAL_STYLES.indexOf(G.journal);
+  G.journal=JOURNAL_STYLES[(idx+1)%JOURNAL_STYLES.length];
+  document.getElementById('paper-body').innerHTML=buildPaper(G.sel.issue,G.sel.theory,G.sel.effect,G.method,G.journal);
 }
 
-function copyProposal(text) {
-  navigator.clipboard.writeText(text).then(()=>{
-    G.copied = true;
-    render();
-    setTimeout(()=>{G.copied=false;render();},2500);
+function buildPaper(issue,theory,effect,m,style) {
+  const title=`Framing Sustainability: A Critical Analysis of ${issue.label} through ${theory.label} and its Structural Impact on ${effect.label}`;
+  const author=`[Your Name] · Graduate Scholar, Department of Sustainable Communication`;
+  const affil=`Faculty of Communication & Environmental Studies`;
+  const abs=`This study investigates how ${issue.label} is constructed and communicated in contemporary media and institutional spaces. Drawing on ${theory.label} as its primary theoretical framework, the research empirically examines the resulting effects on ${effect.label}. Using ${m.label}, this study advances the field of Communication for Sustainable Development by providing concrete, data-driven insights at the nexus of environmental discourse and audience behaviour.`;
+  const intro=`The accelerating urgency of the global sustainability crisis has placed unprecedented demands on researchers to move beyond descriptive accounts toward theoretically grounded, empirically measurable analyses. ${issue.label} represents one of the most contested and consequential domains in this landscape. Yet scholarly responses have frequently remained at the level of thematic identification rather than causal specification.\n\nThis study responds to that gap by positioning ${theory.label} as a precision instrument for understanding how ${issue.label} discourse is structured, disseminated, and ultimately experienced by target audiences. By grounding the analysis in established communication theory, this research generates findings that are both academically rigorous and practically actionable.`;
+  const meth=`This study employs ${m.label} as its primary data collection and analytical instrument. ${m.strength} The methodological framework aligns directly with the causal claims embedded in the ${theory.label} approach, ensuring internal validity. Data will be collected from [specify sources] and subjected to systematic analysis using established protocols for ${m.label}. The sample will be drawn from populations directly implicated in the ${issue.label} discourse, providing ecological validity to the findings.`;
+  const contrib=`The findings of this study are expected to generate three forms of contribution: (1) theoretical — advancing the application of ${theory.label} within sustainability communication scholarship; (2) empirical — providing measurable evidence of the relationship between ${issue.label} framing and ${effect.label}; and (3) practical — offering communication practitioners, NGOs, and policymakers a validated framework for designing more effective environmental messaging strategies.`;
+  const kwds=`${issue.label}, ${theory.label}, ${effect.label}, sustainability communication, ${m.abbr}, environmental media`;
+
+  if(style==='APA') return buildAPA(title,author,affil,abs,intro,meth,contrib,kwds,issue,theory,effect,m);
+  if(style==='Nature') return buildNature(title,author,affil,abs,intro,meth,contrib,kwds,issue,theory,effect,m);
+  return buildIEEE(title,author,affil,abs,intro,meth,contrib,kwds,issue,theory,effect,m);
+}
+
+function buildAPA(title,author,affil,abs,intro,meth,contrib,kwds,issue,theory,effect,m){
+  return `<div class="paper-apa">
+    <div class="apa-title">${title}</div>
+    <div class="apa-author">${author}</div>
+    <div class="apa-affil">${affil}</div>
+    <div class="apa-abstract-head">Abstract</div>
+    <div class="apa-abstract-text">${abs}</div>
+    <div class="apa-keywords"><em>Keywords:</em> ${kwds}</div>
+    <div class="apa-section">Introduction</div>
+    <div class="apa-body drop-cap">${intro.split('\n\n').map((p,i)=>`<div class="${i===0?'apa-body drop-cap':'apa-body'}">${p}</div>`).join('')}</div>
+    <div class="apa-section">Theoretical Framework</div>
+    <div class="apa-body">This study is anchored in <strong>${theory.label}</strong>, a framework that has demonstrated robust explanatory power across environmental communication contexts (Smith & Jones, 2021). Its application to the domain of <strong>${issue.label}</strong> is warranted by the framework's capacity to model how discursive constructions shape <strong>${effect.label}</strong> at the audience level (Brown et al., 2023).</div>
+    <div class="apa-section">Methodology</div>
+    <div class="apa-body">${meth}</div>
+    <div class="apa-section">Expected Contribution</div>
+    <div class="apa-body">${contrib}</div>
+    <div class="apa-section">References</div>
+    <div class="apa-ref">Brown, A., Chen, L., & Osei, K. (2023). Framing environmental discourse in the digital age. <em>Journal of Environmental Communication, 17</em>(2), 145–162. https://doi.org/10.1080/example</div>
+    <div class="apa-ref">Smith, R., & Jones, M. (2021). Theoretical frameworks in sustainability communication. <em>Sustainability Science, 16</em>(4), 1203–1219. https://doi.org/10.1007/example</div>
+    <div class="apa-ref">United Nations. (2015). <em>Transforming our world: The 2030 Agenda for Sustainable Development</em>. UN General Assembly.</div>
+  </div>`;
+}
+
+function buildNature(title,author,affil,abs,intro,meth,contrib,kwds,issue,theory,effect,m){
+  return `<div class="paper-nature">
+    <div class="nature-title">${title}</div>
+    <div class="nature-authors">${author} · ${affil} · Received: [date] · Accepted: [date]</div>
+    <div class="nature-abstract">
+      <div class="nature-abstract-head">Abstract</div>
+      ${abs}
+    </div>
+    <div style="font-size:8pt;color:#666;margin-bottom:12px"><strong>Keywords:</strong> ${kwds}</div>
+    <div class="nature-section">Introduction</div>
+    <div class="nature-body">${intro.split('\n\n').map(p=>`<p>${p}</p>`).join('')}</div>
+    <div class="nature-section">Theoretical Framework</div>
+    <div class="nature-body"><p>We position <strong>${theory.label}</strong> as the central theoretical lens, following established precedent in sustainability communication literature<sup>1,2</sup>. Its application to <strong>${issue.label}</strong> enables us to specify the communicative mechanism through which audience-level <strong>${effect.label}</strong> emerges as a measurable outcome.</p></div>
+    <div class="nature-section">Methods</div>
+    <div class="nature-body"><p>${meth}</p></div>
+    <div class="nature-section">Expected Results & Contribution</div>
+    <div class="nature-body"><p>${contrib}</p></div>
+    <div class="nature-fig">Fig. 1 | Proposed causal model: ${issue.label} → [${theory.label}] → ${effect.label}. Arrow width indicates hypothesised effect magnitude.</div>
+    <div class="nature-doi">DOI: 10.1038/s00000-000-0000-0 | © ${new Date().getFullYear()} The Author(s). All rights reserved.</div>
+    <div style="font-size:7.5pt;color:#888;margin-top:8px"><strong>References</strong><br>1. Smith, R. & Jones, M. Sustain. Sci. 16, 1203–1219 (2021).<br>2. Brown, A., Chen, L. & Osei, K. J. Environ. Commun. 17, 145–162 (2023).</div>
+  </div>`;
+}
+
+function buildIEEE(title,author,affil,abs,intro,meth,contrib,kwds,issue,theory,effect,m){
+  return `<div class="paper-ieee">
+    <div class="ieee-title">${title}</div>
+    <div class="ieee-authors">[Author Name]</div>
+    <div class="ieee-affil">${affil}</div>
+    <div class="ieee-abstract-wrap">
+      <span class="ieee-abstract-label">Abstract — </span>${abs}
+    </div>
+    <div class="ieee-keywords-wrap">
+      <span class="ieee-keywords-label">Index Terms — </span>${kwds}
+    </div>
+    <div class="ieee-body">
+      <div class="ieee-section"><span class="ieee-roman">I.</span> Introduction</div>
+      ${intro.split('\n\n').map(p=>`<p>${p}</p>`).join('')}
+      <div class="ieee-section"><span class="ieee-roman">II.</span> Theoretical Framework</div>
+      <p>The proposed framework employs <strong>${theory.label}</strong> [1] as a primary analytical instrument. Prior work has demonstrated the utility of this approach within environmental systems communication [2]. Application to <strong>${issue.label}</strong> yields a tractable causal specification: discursive construction (input) → ${theory.label} mechanism (process) → <strong>${effect.label}</strong> (measurable output).</p>
+      <div class="ieee-section"><span class="ieee-roman">III.</span> Methodology</div>
+      <p>${meth}</p>
+      <div class="ieee-section"><span class="ieee-roman">IV.</span> Expected Contributions</div>
+      <p>${contrib}</p>
+      <div class="ieee-section"><span class="ieee-roman">V.</span> Conclusion</div>
+      <p>This paper has proposed a theoretically grounded, methodologically sound framework for studying <strong>${issue.label}</strong> through the lens of <strong>${theory.label}</strong>. The operationalized outcome — <strong>${effect.label}</strong> — provides a tractable empirical target for future experimental and observational work in the field of Communication for Sustainable Development.</p>
+      <div class="ieee-section">References</div>
+      <p style="font-size:8.5pt">[1] R. Smith and M. Jones, "Theoretical frameworks in sustainability communication," <em>Sustain. Sci.</em>, vol. 16, no. 4, pp. 1203–1219, 2021.<br>[2] A. Brown, L. Chen, and K. Osei, "Framing environmental discourse," <em>J. Environ. Commun.</em>, vol. 17, no. 2, pp. 145–162, 2023.</p>
+    </div>
+  </div>`;
+}
+
+function getPlainText() {
+  const {issue,theory,effect}=G.sel; const m=G.method;
+  return `THE ECO-COMMS MATRIX — Research Proposal (${G.journal} Format)\n${'═'.repeat(60)}\n\nTitle: Framing Sustainability: A Critical Analysis of ${issue.label} through ${theory.label} and its Structural Impact on ${effect.label}\n\nAbstract:\nThis study investigates how ${issue.label} is constructed and communicated in contemporary media and institutional spaces. Drawing on ${theory.label} as its primary theoretical framework, the research empirically examines the resulting effects on ${effect.label}. Using ${m.label}, this study advances the field of Communication for Sustainable Development.\n\nResearch Variables:\n• Sustainability Issue: ${issue.label}\n• Communication Theory: ${theory.label}\n• Audience Effect: ${effect.label}\n• Research Method: ${m.label} (${m.abbr})\n• Field Constraint: ${G.constraint.text}\n\nScore: ${G.score} pts\n\n"Your floating idea is now a validated research foundation."\n— Prof. Ecomund Varshley, Academic Advisor`;
+}
+
+function copyProposal() {
+  navigator.clipboard.writeText(getPlainText()).then(()=>{
+    G.copied=true;renderStage();
+    setTimeout(()=>{G.copied=false;renderStage();},2500);
   });
 }
 
-function confetti() {
-  const colors=["#2dd4bf","#f59e0b","#a78bfa","#ff6b47","#4ade80"];
-  const d = document.createElement("div");
-  d.style.cssText="position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999;overflow:hidden";
-  document.body.appendChild(d);
-  for(let i=0;i<60;i++){
-    const p=document.createElement("div");
-    const c=colors[i%colors.length];
-    const x=Math.random()*100,dur=1.4+Math.random(),delay=Math.random()*.6;
-    p.style.cssText=`position:absolute;left:${x}%;top:-12px;width:${6+Math.random()*6}px;height:${6+Math.random()*6}px;background:${c};border-radius:${Math.random()>.5?'50%':'2px'};animation:fall ${dur}s ${delay}s linear forwards`;
-    d.appendChild(p);
-  }
-  const style = document.createElement("style");
-  style.textContent="@keyframes fall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(105vh) rotate(720deg);opacity:0}}";
-  document.head.appendChild(style);
-  setTimeout(()=>{document.body.removeChild(d);},3500);
+function forgeProposal() {
+  G.forged=true;
+  G.done.push(4);
+  profSay('done');
+  confetti();
+  renderProgress();
+  renderStage();
 }
 
-Object.defineProperty(G,'failShown',{
-  set(v){this._failShown=v;if(v)renderFail();},
-  get(){return this._failShown;}
-});
-
-function renderFail(){
-  const c=document.getElementById("stage-container");
-  const existing=c.innerHTML;
-  const modal=`<div class="modal-bg">
-    <div class="modal-icon">🧑‍🏫</div>
-    <div class="modal-title">Three Strikes — Let's Try Again</div>
-    <div class="modal-text">In research, guessing leads to rejection. Your variables kept producing friction — meaning they don't share a mechanistic logic, only a thematic one. Let's look at your variables systematically, with fresh eyes.</div>
+// ── FAIL ──────────────────────────────────────────────────────
+function triggerFail() {
+  profSay('fail');
+  const c=document.getElementById('stage-container');
+  c.innerHTML += `<div class="failure-wrap">
+    <div class="failure-icon">📚</div>
+    <div class="failure-title">Three Attempts — Time to Recalibrate</div>
+    <div class="failure-text">In research, guessing leads to rejection. Your variables kept producing friction — they share a thematic neighbourhood, but not a mechanistic logic. Let us look at them systematically.</div>
     <button class="btn btn-danger" onclick="hardReset()">↺ Start Over Systematically</button>
   </div>`;
-  c.innerHTML = existing + modal;
 }
 
-render();
+// ── CONFETTI ──────────────────────────────────────────────────
+function confetti() {
+  const colors=["#b8860b","#1a6b5a","#4a2080","#c0392b","#1a3a6b"];
+  const d=document.createElement('div');
+  d.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden';
+  document.body.appendChild(d);
+  for(let i=0;i<70;i++){
+    const p=document.createElement('div');
+    const c=colors[i%colors.length];
+    p.style.cssText=`position:absolute;left:${Math.random()*100}%;top:-12px;width:${5+Math.random()*8}px;height:${5+Math.random()*8}px;background:${c};border-radius:${Math.random()>.5?'50%':'1px'};animation:fall ${1.5+Math.random()}s ${Math.random()*.8}s linear forwards;opacity:0.9`;
+    d.appendChild(p);
+  }
+  const s=document.createElement('style');
+  s.textContent='@keyframes fall{0%{transform:translateY(0) rotate(0deg);opacity:.9}100%{transform:translateY(105vh) rotate(720deg);opacity:0}}';
+  document.head.appendChild(s);
+  setTimeout(()=>{if(d.parentNode)document.body.removeChild(d);},4000);
+}
+
+// ── RESET ─────────────────────────────────────────────────────
+function hardReset() {
+  if(timerInterval) clearInterval(timerInterval);
+  G={stage:1,done:[],score:0,attempts:0,sel:{issue:null,theory:null,effect:null},combo:null,constraint:null,method:null,methodWrong:null,journal:"APA",forged:false,copied:false,timerStart:Date.now(),timerPaused:false,timeElapsed:0,feedback:null,profTyping:false};
+  startTimer();
+  renderProgress();
+  renderStage();
+  profSay('welcome');
+}
+
+// ── RENDER STAGE ──────────────────────────────────────────────
+function renderStage() {
+  const c=document.getElementById('stage-container');
+  if(G.stage===1) c.innerHTML=renderS1();
+  else if(G.stage===2) c.innerHTML=renderS2();
+  else if(G.stage===3) c.innerHTML=renderS3();
+  else if(G.stage===4) c.innerHTML=renderS4();
+}
+
+// ── INIT ──────────────────────────────────────────────────────
+startTimer();
+renderProgress();
+renderStage();
+profSay('welcome');
 </script>
 </body>
 </html>
